@@ -12,9 +12,9 @@
         "Microcontroladores": ["Arduino (C++)", "AVR Assembly"]
     },
     "entradas": {
-        "empresa": {
+        "obrok": {
             "titulo": "Desarrollador de software",
-            "lugar": "Empresa",
+            "lugar": "Obrok",
             "desde": "2026-05",
             "hasta": null,
             "nota": "Pasante de 05/2026 a 08/2026; desarrollador desde 08/2026",
