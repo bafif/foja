@@ -3,8 +3,9 @@
 *English · [Español](security.es.md)*
 
 Foja opens files made by other people: projects (`.foja.json`), which can carry **styles
-written in Typst**, and interface themes (`.foja-theme.json`). This page says what such a file
-can and cannot do.
+written in Typst**; CV templates in Typst or LaTeX; CVs in JSON Resume; and interface themes
+(`.foja-theme.json`). This page says what each of them can and cannot do, and what data of yours
+each file you export carries.
 
 ## Projects and styles
 
@@ -68,6 +69,15 @@ A theme is data, not code: a JSON file whose values are checked against a closed
 one length, font names) and written only into CSS custom properties. `url()`, `;`, braces and
 anything else are refused (tested). The `window.foja.themes` API takes the same data, with the
 same checks; it exists for scripts the user runs, and the page loads none from outside.
+
+## What you export
+
+- **PDF, JPG, Word, LaTeX, Markdown and JSON Resume** carry the profile you chose, with the
+  contacts that profile shows.
+- **The Typst `.zip` and the JSON** carry the whole project: every profile, every contact, the photo
+  and, if you turned them on, the earlier versions. **All formats** includes both.
+
+To send your CV to someone, use one of the first. The JSON is your copy, to open again.
 
 ## Reporting
 
