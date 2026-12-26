@@ -1,7 +1,6 @@
 # Deploys the site to GitHub Pages (https://bafif.github.io/foja/).
-# Manual only (Actions → Deploy to GitHub Pages → Run workflow) until publishing is approved;
-# then add `push: branches: [main]` under `on:`. Pages must be set to "GitHub Actions" in the
-# repository settings.
+# Manual only (Actions → Deploy to GitHub Pages → Run workflow): a push never changes the site.
+# Pages must be set to "GitHub Actions" in the repository settings.
 name: Deploy to GitHub Pages
 on:
   workflow_dispatch:

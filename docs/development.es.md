@@ -16,6 +16,8 @@ apps/desktop       la app de escritorio: el mismo editor en una ventana de Tauri
 examples/          los ejemplos del editor, en español y en inglés, y los fixtures de los tests
 cvgen/             la primera versión: el CV del autor como datos y sus generadores en Python (LaTeX) y C
 scripts/           tests de punta a punta, los archivos de LaTeX, imágenes y versiones de escritorio
+tests/             tests de la documentación y los formularios, de punta a punta (`e2e/`) y de largo (`length/`)
+compose.yaml       el stack de desarrollo: el servidor de Astro detrás de nginx (`nginx/nginx.conf`)
 ```
 
 ## Cómo se corre
@@ -43,8 +45,11 @@ podman volume export foja_out | tar -x -C .out      # copia a .out/ lo que escri
   incluido.
 - `scripts/length.sh` exporta cada perfil de los proyectos de ejemplo en cada estilo incluido y compara las páginas
   del PDF de Typst, de la exportación a LaTeX compilada con TeX Live y de la exportación a Word abierta en
-  LibreOffice, en un contenedor propio (`tests/length/`); usa las dependencias que instaló el stack de desarrollo.
-  `--only <proyecto>/<perfil>` y `--style <id>` lo acotan.
+  LibreOffice, en un contenedor propio (`tests/length/`). Exporta como el editor, con los renglones donde los corta
+  Typst, y usa las dependencias que instaló el stack de desarrollo. `--only <proyecto>/<perfil>` y `--style <id>` lo
+  acotan.
+- `scripts/bench.mjs` mide la vista previa: abre la página `/bench` del stack de desarrollo en un Chrome sin ventana,
+  hace 50 cambios seguidos y muestra cuánto tardan Typst y el dibujo de la página.
 - `scripts/word-fonts.py` arma las fuentes que incrusta la exportación a Word (`packages/template/word-fonts/`) a
   partir de las de Typst, con fontTools: XCharter en TrueType, y las dos con un solo juego de métricas verticales.
 - `scripts/latex-assets.sh` arma los motores de LaTeX y los archivos de TeX Live que usan las plantillas LaTeX
@@ -66,8 +71,8 @@ otro. Los tests fallan si falta alguno.
 
 ## Deploy y versiones
 
-- **El sitio:** Actions → *Deploy to GitHub Pages*, que se corre a mano. Un push a `main` solo corre los tests y la
-  compilación (*CI*).
+- **El sitio:** Actions → *Deploy to GitHub Pages*, que se corre a mano, o `gh workflow run pages.yml --ref main`. Un
+  push a `main` solo corre los tests y la compilación (*CI*).
 - **La app de escritorio** (`apps/desktop`) es una ventana de Tauri 2 alrededor del sitio generado con
   `FOJA_DESKTOP=1`, que deja afuera el service worker. `scripts/desktop.sh` la compila para Linux en un contenedor (un
   `.deb`, un `.rpm` y un AppImage, en `.out/desktop/`); antes hay que correr una vez `scripts/latex-assets.sh`, o la

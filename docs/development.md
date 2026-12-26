@@ -16,6 +16,8 @@ apps/desktop       the desktop app: the same editor in a Tauri window, for Linux
 examples/          the editor's examples, in Spanish and English, and the test fixtures
 cvgen/             the first version: the author's CV as data and its Python (LaTeX) and C generators
 scripts/           end-to-end tests, the LaTeX files, pictures and desktop builds
+tests/             tests of the documentation and the forms, end to end (`e2e/`) and of length (`length/`)
+compose.yaml       the dev stack: Astro's server behind nginx (`nginx/nginx.conf`)
 ```
 
 ## Running it
@@ -43,8 +45,10 @@ podman volume export foja_out | tar -x -C .out      # copies what the CLI wrote 
   included.
 - `scripts/length.sh` exports every profile of the example projects in every built-in style and compares the pages of
   the Typst PDF, of the LaTeX export compiled with TeX Live and of the Word export opened in LibreOffice, in a
-  container of its own (`tests/length/`); it uses the dependencies the dev stack installed. `--only <project>/<profile>`
-  and `--style <id>` narrow it down.
+  container of its own (`tests/length/`). It exports as the editor does, with the lines where Typst breaks them, and
+  uses the dependencies the dev stack installed. `--only <project>/<profile>` and `--style <id>` narrow it down.
+- `scripts/bench.mjs` measures the preview: it opens the dev stack's `/bench` page in a headless Chrome, makes 50 edits
+  in a row and prints how long Typst and drawing the page take.
 - `scripts/word-fonts.py` makes the fonts the Word export embeds (`packages/template/word-fonts/`) from Typst's, with
   fontTools: XCharter in TrueType, and both with one set of vertical metrics.
 - `scripts/latex-assets.sh` makes the LaTeX engines and the TeX Live files that imported LaTeX templates use, in
@@ -65,8 +69,8 @@ The tests fail when one is missing.
 
 ## Deploy and releases
 
-- **The site:** Actions → *Deploy to GitHub Pages*, run by hand. A push to `main` only runs the tests and the build
-  (*CI*).
+- **The site:** Actions → *Deploy to GitHub Pages*, run by hand, or `gh workflow run pages.yml --ref main`. A push to
+  `main` only runs the tests and the build (*CI*).
 - **The desktop app** (`apps/desktop`) is a Tauri 2 window around the site built with `FOJA_DESKTOP=1`, which leaves out
   the service worker. `scripts/desktop.sh` builds it for Linux in a container (a `.deb`, an `.rpm` and an AppImage, in
   `.out/desktop/`); run `scripts/latex-assets.sh` once before, or the app has no LaTeX. The installers for every system
