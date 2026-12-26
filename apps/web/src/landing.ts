@@ -13,6 +13,7 @@ const es = {
   open: "Abrir el editor",
   source: "Código fuente",
   note: "Gratis, sin cuentas, y funciona sin conexión una vez abierto. En el celular se instala como una app: desde Chrome en Android y desde Safari o Chrome en iPhone (Compartir → «Más» → «Agregar a inicio»).",
+  report: { title: "Contanos un problema", github: "con tu cuenta de GitHub", contact: "sin cuenta, por el formulario de contacto" },
   screenshot: "El editor de Foja: a la izquierda, los formularios de una entrada; a la derecha, la vista previa del CV.",
   features: [
     [
@@ -53,6 +54,7 @@ const en: typeof es = {
   open: "Open the editor",
   source: "Source code",
   note: "Free, no accounts, and it works offline once it has been opened. On a phone it installs as an app: from Chrome on Android, and from Safari or Chrome on iPhone (Share → “More” → “Add to Home Screen”).",
+  report: { title: "Tell us about a problem", github: "with your GitHub account", contact: "without one, through the contact form" },
   screenshot: "Foja's editor: on the left, the forms of an entry; on the right, the preview of the CV.",
   features: [
     [

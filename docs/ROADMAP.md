@@ -203,6 +203,8 @@ pictures are stored once per content. They stay out of undo, so Ctrl+Z never del
   and no version has been published.
 - **Versions** of the project, off by default: snapshots on save that thin out over time, named versions, a preview,
   a field-by-field comparison and restoring that Ctrl+Z undoes.
+- **“Tell us about a problem”**, in the editor and on the landing page: a GitHub form with the version and the browser
+  filled in, or the contact form of my site for whoever has no GitHub account. Never the CV.
 - **Spanish and English** everywhere.
 
 ## What comes next

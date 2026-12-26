@@ -1,0 +1,23 @@
+name: Contanos un problema
+description: Algo de Foja no anduvo, o le falta algo.
+body:
+  - type: markdown
+    attributes:
+      value: Esto queda público. No adjuntes tu CV ni el archivo de tu proyecto, que llevan tus datos.
+  - type: textarea
+    id: what
+    attributes:
+      label: Qué pasó
+      description: Qué estabas haciendo, qué esperabas y qué salió. Si es un pedido, qué te gustaría poder hacer.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión de Foja
+      description: Se completa sola si llegás desde Foja.
+  - type: input
+    id: browser
+    attributes:
+      label: Navegador y sistema
+      description: Se completa solo si llegás desde Foja. Si no, por ejemplo «Safari en un iPhone SE».

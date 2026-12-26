@@ -1,0 +1,23 @@
+name: Tell us about a problem
+description: Something in Foja did not work, or is missing.
+body:
+  - type: markdown
+    attributes:
+      value: This will be public. Do not attach your CV or your project file, which carry your data.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you were doing, what you expected and what came out. If it is a request, what you would like to be able to do.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Foja version
+      description: Filled in for you when you come from Foja.
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and system
+      description: Filled in for you when you come from Foja. If not, for example “Safari on an iPhone SE”.

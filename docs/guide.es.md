@@ -227,6 +227,12 @@ importalo. Todavía no se actualiza sola: instalá la versión nueva encima de l
 - El editor funciona sin conexión una vez que lo abriste.
 - Foja edita en una pestaña por vez, así dos pestañas nunca se pisan; una segunda pestaña te ofrece tomar el control.
 
+## Contanos un problema
+
+**Proyecto ▾ → Contanos un problema** (en el celular, en **⋯**) ofrece dos caminos: un formulario público en GitHub, con la
+versión de Foja y tu navegador ya completos, o, sin cuenta, el formulario de contacto de mi página, que es privado.
+Ninguno se lleva nada de tu CV: son links, y lo que mandás es lo que escribís ahí.
+
 ## Teclado
 
 | Teclas | |

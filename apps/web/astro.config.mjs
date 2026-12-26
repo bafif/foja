@@ -24,6 +24,9 @@ const bench = {
   },
 };
 
+// What a problem report says it comes from: the commit, which GitHub's runners give.
+process.env.PUBLIC_FOJA_BUILD ??= process.env.GITHUB_SHA?.slice(0, 7) ?? "dev";
+
 export default defineConfig({
   // GitHub Pages serves the site under /foja/; the dev server, the desktop app and a custom domain use /.
   base: process.env.FOJA_BASE ?? "/",

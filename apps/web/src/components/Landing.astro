@@ -2,6 +2,7 @@
 // The landing page, once per language: pages/index.astro (Spanish) and pages/en/index.astro (English).
 import Base from "../layouts/Base.astro";
 import { landing, type PageLanguage } from "../landing";
+import { BUILD, CONTACT, issueUrl } from "../report";
 
 interface Props {
   lang: PageLanguage;
@@ -69,7 +70,18 @@ const names = { es: "Español", en: "English" };
         </ul>
       </section>
 
-      <footer class="border-t border-line pt-6 text-sm text-muted" set:html={s.footer} />
+      <footer class="flex flex-col gap-3 border-t border-line pt-6 text-sm text-muted">
+        <p>
+          {s.report.title}: <a class="underline" id="report-issue" href={issueUrl(lang, `${BUILD} (web)`)}>{s.report.github}</a>{" · "}<a class="underline" href={CONTACT[lang]}>{s.report.contact}</a>
+        </p>
+        <p set:html={s.footer} />
+      </footer>
     </main>
   </div>
 </Base>
+
+<script>
+  // The browser is only known here; without scripts the form opens with that field empty.
+  const link = document.querySelector<HTMLAnchorElement>("#report-issue");
+  if (link) link.href += `&${new URLSearchParams({ browser: navigator.userAgent })}`;
+</script>

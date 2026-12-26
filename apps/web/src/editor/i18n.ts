@@ -46,6 +46,15 @@ export const es = {
   },
   iosKeep: "En iPhone y iPad conviene instalarla como app: así tu CV no se borra si pasás una semana sin abrirla.",
   restorePrevious: "Recuperar el proyecto anterior",
+  report: {
+    title: "Contanos un problema",
+    intro: "Algo no anduvo, o le falta algo a Foja: avisá por donde te quede más cómodo. Tu CV no se manda por ninguno de los dos.",
+    github: "Tengo cuenta de GitHub",
+    githubHint: "Un formulario público, con la versión y el navegador ya completos.",
+    contact: "No tengo cuenta de GitHub",
+    contactHint: "El formulario de contacto de quien hace Foja. Es privado.",
+    details: "Si escribís por el formulario de contacto, copiá esta línea en el mensaje: ayuda a encontrar el error.",
+  },
   versions: {
     title: "Versiones",
     off: "Con las versiones activadas, Foja guarda una instantánea del proyecto cada vez que lo guarda, y vos podés guardar versiones con nombre, como «Enviado a Acme», para verlas, compararlas con el proyecto de ahora o volver a ellas. Viajan con el proyecto: también van en su archivo JSON.",
@@ -453,6 +462,15 @@ export const en: Strings = {
   },
   iosKeep: "On iPhone and iPad it is worth installing it as an app: that way your CV is not deleted if you leave it unopened for a week.",
   restorePrevious: "Restore the previous project",
+  report: {
+    title: "Tell us about a problem",
+    intro: "Something did not work, or Foja is missing something: tell us whichever way suits you. Neither one sends your CV.",
+    github: "I have a GitHub account",
+    githubHint: "A public form, with the version and the browser already filled in.",
+    contact: "I have no GitHub account",
+    contactHint: "The contact form of Foja's author. It is private.",
+    details: "If you write through the contact form, copy this line into the message: it helps find the error.",
+  },
   versions: {
     title: "Versions",
     off: "With versions on, Foja keeps a snapshot of the project every time it saves it, and you can save named versions, such as \"Sent to Acme\", to look at them, compare them with the project as it is now or go back to them. They travel with the project: its JSON file carries them too.",

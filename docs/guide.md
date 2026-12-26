@@ -238,6 +238,12 @@ import it. It does not update itself yet: install the new version over the old o
 - Foja edits in one tab at a time, so two tabs never overwrite each other; a second tab offers to
   take over.
 
+## Telling us about a problem
+
+**Project ▾ → Tell us about a problem** (on a phone, in **⋯**) offers two ways: a public form on GitHub, with Foja's
+version and your browser already filled in, or, without an account, the contact form of my site, which is private.
+Neither one takes anything from your CV: they are links, and what you send is what you write there.
+
 ## Keyboard
 
 | Keys | |

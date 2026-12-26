@@ -28,6 +28,7 @@ import { ImportButton, Welcome } from "./Welcome";
 import { Preview } from "./Preview";
 import { Palette } from "./Palette";
 import { LanguageSelect } from "./LanguageSelect";
+import { ReportDialog } from "./ReportDialog";
 import { ThemeMenu } from "./ThemeMenu";
 import { startThemes } from "./themes";
 import { install, installed, ios, keepStorage, useInstall } from "./device";
@@ -220,8 +221,10 @@ function Editor() {
   const pane = useEditor((s) => s.pane);
   const [exporting, setExporting] = useState(false);
   const [palette, setPalette] = useState(false);
+  const [reporting, setReporting] = useState(false);
   const openExport = useCallback(() => setExporting(true), []);
   const openPalette = useCallback(() => setPalette(true), []);
+  const openReport = useCallback(() => setReporting(true), []);
   useShortcuts(openExport, openPalette);
   useEffect(() => {
     window.addEventListener("foja:palette", openPalette);
@@ -229,7 +232,7 @@ function Editor() {
   }, [openPalette]);
   return (
     <div className="grid h-full grid-rows-[auto_1fr] bg-bg text-ink">
-      <TopBar onExport={() => setExporting(true)} />
+      <TopBar onExport={() => setExporting(true)} onReport={openReport} />
       <div className="grid min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto] lg:grid-cols-[13rem_minmax(22rem,1fr)_minmax(24rem,1.1fr)] lg:grid-rows-1">
         <div className={`min-h-0 ${pane === "nav" ? "grid" : "hidden"} lg:grid`}>
           <Navigation />
@@ -243,7 +246,8 @@ function Editor() {
         <PaneTabs onExport={openExport} />
       </div>
       {exporting && <ExportDialog onClose={() => setExporting(false)} />}
-      {palette && <Palette onClose={() => setPalette(false)} onExport={openExport} />}
+      {palette && <Palette onClose={() => setPalette(false)} onExport={openExport} onReport={openReport} />}
+      {reporting && <ReportDialog onClose={() => setReporting(false)} />}
     </div>
   );
 }
@@ -268,7 +272,7 @@ function InstallControl() {
   );
 }
 
-function TopBar({ onExport }: { onExport: () => void }) {
+function TopBar({ onExport, onReport }: { onExport: () => void; onReport: () => void }) {
   const project = useEditor((s) => s.project!);
   const profileId = useEditor((s) => s.profileId);
   const saveState = useEditor((s) => s.saveState);
@@ -414,12 +418,19 @@ function TopBar({ onExport }: { onExport: () => void }) {
                   if (!m) setProjectMenu(false);
                 }}
               />
+              {/* On a phone it is in the sheet itself, below. */}
+              <span className="hidden border-t border-line pt-1 lg:grid">
+                <Button variant="ghost" onClick={() => (setProjectMenu(false), onReport())}>
+                  {t.report.title}
+                </Button>
+              </span>
               {importError && <p className="text-xs whitespace-pre-wrap text-danger">{`${t.importFailed}\n${importError}`}</p>}
             </div>
           )}
         </div>
         <span className="contents lg:hidden">
           <InstallControl />
+          <Button onClick={() => (setMore(false), onReport())}>{t.report.title}</Button>
         </span>
         <LanguageSelect />
         <ThemeMenu />

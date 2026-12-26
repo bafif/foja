@@ -14,7 +14,7 @@ interface Command {
 
 const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
-function useCommands(onExport: () => void): Command[] {
+function useCommands(onExport: () => void, onReport: () => void): Command[] {
   const project = useEditor((s) => s.project!);
   const profileId = useEditor((s) => s.profileId);
   const { select, setProfile, update } = useEditor.getState();
@@ -37,6 +37,7 @@ function useCommands(onExport: () => void): Command[] {
             p.profiles[profileId].layout = l;
           }),
       },
+      { label: t.report.title, group: t.palette.actions, run: onReport },
       go(t.personal, { kind: "person" }),
       go(t.contacts, { kind: "contacts" }),
       go(t.skills, { kind: "skills" }),
@@ -51,14 +52,14 @@ function useCommands(onExport: () => void): Command[] {
         .filter(([id]) => id !== profileId)
         .map(([id, p]) => ({ label: `${t.profile}: ${profileName(id, p)}`, group: t.palette.switchProfile, run: () => setProfile(id) })),
     ];
-  }, [project, profileId, onExport]);
+  }, [project, profileId, onExport, onReport]);
 }
 
-export function Palette({ onClose, onExport }: { onClose: () => void; onExport: () => void }) {
+export function Palette({ onClose, onExport, onReport }: { onClose: () => void; onExport: () => void; onReport: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
-  const commands = useCommands(onExport);
+  const commands = useCommands(onExport, onReport);
   const words = fold(query).split(/\s+/).filter(Boolean);
   const matches = commands.filter((c) => words.every((w) => fold(c.label).includes(w))).slice(0, 12);
 

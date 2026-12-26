@@ -213,6 +213,8 @@ las fotos se guardan una vez por contenido. Quedan fuera del deshacer, para que 
   todavía no se probaron, y no se publicó ninguna versión.
 - **Versiones** del proyecto, desactivadas por defecto: instantáneas al guardar que se ralean con el tiempo, versiones
   con nombre, vista previa, comparación campo por campo y restauración que se deshace con Ctrl+Z.
+- **«Contanos un problema»**, en el editor y en la portada: un formulario de GitHub con la versión y el navegador ya
+  completos, o el formulario de contacto de mi página para quien no tiene cuenta. Nunca el CV.
 - **Español e inglés** en todo.
 
 ## Qué viene después
