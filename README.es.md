@@ -30,8 +30,8 @@ el indicador que dice que el CV entra en una página."></p>
 - **Traé la plantilla que te guste.** Una plantilla de CV en Typst o en LaTeX se lee con reglas fijas, sin IA: su
   contenido de ejemplo pasa a ser un perfil y su aspecto un estilo, después de un formulario donde revisás qué
   argumento es cada campo.
-- **Exportá a lo que te pidan.** PDF, JPG, Word, Typst, LaTeX, Markdown, JSON y JSON Resume, cada uno con exactamente
-  lo que muestra el PDF. JSON Resume también se importa.
+- **Exportá a lo que te pidan.** PDF, JPG, Word, Typst, LaTeX, Markdown, JSON y JSON Resume, todos del mismo
+  perfil. El de Typst y el JSON llevan además el resto de tu proyecto. JSON Resume también se importa.
 - **Tu CV queda con vos.** Typst compila en tu navegador, el proyecto vive ahí y en los archivos que exportás, y el
   sitio no se conecta a nada más que a sí mismo. Funciona sin conexión, se instala como app y está en español y en
   inglés.
@@ -66,11 +66,13 @@ Todo el editor, paso a paso, está en la [guía de uso](docs/guide.es.md).
 
 - **Editor web:** en línea, en computadoras y celulares. En el celular se prueba con un teléfono emulado en Chromium;
   falta la prueba completa en un Android y un iPhone de verdad.
-- **Exportaciones:** Word y LaTeX salen con las mismas páginas que el PDF en todos los estilos de Foja. Word se
-  comprueba abriéndolo en LibreOffice, todavía no en Microsoft Word.
+- **Exportaciones:** Word y LaTeX salen igual de largos que el PDF en seis de los nueve estilos. Arco y Rótulo salen con
+  la disposición de Legajo, y Portada con la de Minimal, así que su largo puede cambiar. Word se comprueba abriéndolo en
+  LibreOffice, todavía no en Microsoft Word.
 - **App de escritorio:** los paquetes de Linux se arman y están probados; los instaladores de Windows y macOS se arman,
   pero todavía no se probaron. Todavía no se publicó ninguna versión.
-- **Línea de comandos:** en npm, como [`@bafif/foja`](https://www.npmjs.com/package/@bafif/foja).
+- **Línea de comandos:** en npm, como [`@bafif/foja`](https://www.npmjs.com/package/@bafif/foja). La versión
+  0.1.0 es anterior al editor web: su Word y su LaTeX todavía pueden pasarse unas líneas del PDF.
 
 ¿Algo no anduvo, o falta algo? [Abrí un issue](https://github.com/bafif/foja/issues/new?template=problema.yml) o, sin
 cuenta de GitHub, usá el [formulario de contacto](https://bafif.github.io/#contacto) de mi página. Lo que sigue está en la

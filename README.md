@@ -29,8 +29,8 @@ the badge that says the CV fits on one page."></p>
   short CV. “Edit in Typst” copies any of them into a style of your own.
 - **Bring the template you like.** A Typst or LaTeX CV template is read with fixed rules, no AI: its sample content
   becomes a profile and its look a style, after a form where you check which argument is which field.
-- **Export to whatever they ask for.** PDF, JPG, Word, Typst, LaTeX, Markdown, JSON and JSON Resume, each with exactly
-  what the PDF shows. JSON Resume comes in too.
+- **Export to whatever they ask for.** PDF, JPG, Word, Typst, LaTeX, Markdown, JSON and JSON Resume, all from the
+  same profile. The Typst and JSON files also carry the rest of your project. JSON Resume comes in too.
 - **Your CV stays with you.** Typst compiles in your browser, the project lives there and in the files you export, and
   the site connects to nothing but itself. It works offline, installs as an app and speaks Spanish and English.
 
@@ -63,11 +63,13 @@ The whole editor, step by step, is in the [user guide](docs/guide.md).
 
 - **Web editor:** online, on computers and phones. On phones it is tested in an emulated phone in Chromium; the full
   test on a real Android and a real iPhone is still to be done.
-- **Exports:** Word and LaTeX come out with as many pages as the PDF in every built-in style. Word is checked by
-  opening it in LibreOffice, not yet in Microsoft Word.
+- **Exports:** Word and LaTeX come out as long as the PDF in six of the nine styles. Arco and Rótulo come out in
+  Legajo's layout, and Portada in Minimal's, so their length can change. Word is checked by opening it in LibreOffice,
+  not yet in Microsoft Word.
 - **Desktop app:** the Linux packages are built and tried; the Windows and macOS installers are built but have not
   been tried. No version has been published yet.
-- **Command line:** on npm, as [`@bafif/foja`](https://www.npmjs.com/package/@bafif/foja).
+- **Command line:** on npm, as [`@bafif/foja`](https://www.npmjs.com/package/@bafif/foja). Version 0.1.0 is
+  older than the web editor: its Word and LaTeX can still run a few lines longer than the PDF.
 
 Something did not work, or is missing? [Open an issue](https://github.com/bafif/foja/issues/new?template=problem.yml)
 or, without a GitHub account, use the [contact form](https://bafif.github.io/en/#contacto) on my site. What comes next is

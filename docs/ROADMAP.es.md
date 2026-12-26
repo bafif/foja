@@ -199,7 +199,7 @@ las fotos se guardan una vez por contenido. Quedan fuera del deshacer, para que 
   WCAG AA en todos los temas.
 - **Exportaciones** a PDF, JPG, Word, Typst, LaTeX, Markdown, JSON, JSON Resume y un `.zip` con todo, y «Abrir en
   Overleaf», que manda la de LaTeX a overleaf.com solo cuando se toca. El Word lleva adentro las fuentes de Typst.
-  LaTeX y Word salen igual de largos que el PDF en todos los estilos: cada espacio entre bloques sale de cómo los junta
+  LaTeX y Word salen igual de largos que el PDF, salvo en Arco, Rótulo y Portada, que ahí toman la disposición de otro estilo: cada espacio entre bloques sale de cómo los junta
   Typst (`packages/core/src/export/flow.ts`), y el editor y la CLI le pasan a la exportación dónde corta Typst cada
   renglón (`measure.typ`). `scripts/length.sh` lo comprueba: para cada perfil de los proyectos de ejemplo y cada
   estilo incluido, compila el LaTeX con TeX Live, abre el Word en LibreOffice y compara la cantidad de páginas con la

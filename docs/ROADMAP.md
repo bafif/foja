@@ -189,7 +189,7 @@ pictures are stored once per content. They stay out of undo, so Ctrl+Z never del
   small, validated JSON file or from a script. Every text and background pair meets WCAG AA contrast in every theme.
 - **Exports** to PDF, JPG, Word, Typst, LaTeX, Markdown, JSON, JSON Resume and a `.zip` with all of them, and “Open in
   Overleaf”, which sends the LaTeX one to overleaf.com only when pressed. The Word file carries Typst's fonts inside.
-  LaTeX and Word come out as long as the PDF in every style: every gap between blocks comes from how Typst puts them
+  LaTeX and Word come out as long as the PDF, except in Arco, Rótulo and Portada, which borrow another style's layout there: every gap between blocks comes from how Typst puts them
   together (`packages/core/src/export/flow.ts`), and the editor and the CLI hand the export where Typst breaks each
   line (`measure.typ`). `scripts/length.sh` checks it: for each profile of the example projects and each built-in
   style, it compiles the LaTeX with TeX Live, opens the Word file in LibreOffice and compares the page count with
