@@ -1,9 +1,9 @@
-# Hoja de ruta de Foja
+# Cómo está pensada Foja
 
-*[English](ROADMAP.md) · Español*
+*[English](design.md) · Español*
 
-Qué pretende ser Foja, los principios y las decisiones que lo sostienen y su porqué, qué está hecho y qué viene
-después. Cómo se usa el editor está en la [guía de uso](guide.es.md).
+Qué pretende ser Foja, los principios que la sostienen y las decisiones de fondo con su porqué. Cómo se usa el editor
+está en la [guía de uso](guide.es.md), y qué viene después, en la [hoja de ruta](../ROADMAP.es.md).
 
 ## Para qué está
 
@@ -41,9 +41,9 @@ Un solo producto, tres maneras de usarlo, todas desde la misma versión:
   dónde. Al editar una entrada te avisa en qué otros lugares se usa, y sacarla de un perfil nunca la borra. La
   prioridad de cada entrada, ítem y habilidad se marca una vez en el banco, y el largo de cada perfil decide qué entra,
   con sus propias excepciones.
-- **La disposición es un dato.** Columnas, lado y ancho de la barra lateral, forma de la foto, fuente, tamaño, color
-  de acento, márgenes, densidad, tamaño de página, formato de fecha e idioma de las etiquetas son opciones de cada
-  perfil, que leen tanto los estilos de Typst como el exportador de Word.
+- **La disposición es un dato.** Columnas, lado y ancho de la barra lateral, fuente, tamaño, color de acento, márgenes,
+  densidad, tamaño de página, formato de fecha e idioma de las etiquetas son opciones de cada perfil, que leen tanto los
+  estilos de Typst como los exportadores de LaTeX y de Word.
 - **Bloques con tipo.** Las secciones contienen bloques (una entrada del banco, un ítem, un párrafo) y los estilos
   los muestran según su tipo, lo que deja lugar para nuevos tipos de bloque más adelante.
 - **Disciplina de una página.** La vista previa siempre te dice si el CV entra en una página y, si no, qué partes se
@@ -72,7 +72,7 @@ Los contenedores (Podman sin root) quedan solo para desarrollo.
 
 typst.ts compila en un Web Worker. En una CPU modesta de cuatro núcleos, un cambio de un carácter tarda unos 50 ms de
 Typst y 4 ms de renderizado del SVG, así que la vista previa sigue cada tecla; además reemplaza solo las páginas que
-cambiaron, y un CV largo no traba la escritura. El compilador ocupa 28 MB de WebAssembly (7 MB con brotli): la
+cambiaron, y un CV largo no traba la escritura. El compilador ocupa 28 MB de WebAssembly, unos 11 MB comprimidos: la
 primera visita muestra un estado de carga y el service worker lo precachea.
 
 ### LaTeX: se exporta como código, y se compila solo para las plantillas importadas
@@ -89,10 +89,10 @@ Modern, las sube el usuario.
   aplicaciones del sistema, funciona sin conexión, se actualiza sola y no necesita firma.
 - **Windows**: la Microsoft Store. El registro individual es gratis y la Store firma los paquetes MSIX, así que la PWA
   empaquetada con PWABuilder evita las advertencias de SmartScreen sin costo.
-- **Linux**: Flathub. No acepta apps que solo envuelven una página web, así que la app de Linux es un shell de Tauri
-  con integración real con el escritorio: proyectos que se abren y se guardan a través del portal de selección de
-  archivos, su propio tipo de archivo, recursos empaquetados y una compilación desde el código fuente. También AUR y
-  paquetes comunes en GitHub Releases.
+- **Linux**: Flathub. No acepta apps que solo envuelven una página web: pide una integración real con el escritorio, con
+  proyectos que se abren y se guardan a través del portal de selección de archivos, su propio tipo de archivo, recursos
+  empaquetados y una compilación desde el código fuente. Por eso la app es un shell de Tauri. También AUR y paquetes
+  comunes en GitHub Releases.
 - **macOS**: no hay notarización gratuita, y el repositorio principal de casks de Homebrew rechaza las apps que no
   pasan Gatekeeper, así que ahí la vía principal es la PWA. El `.dmg` de escritorio va a GitHub Releases sin firmar,
   con instrucciones para abrirlo.
@@ -116,10 +116,16 @@ un único esquema y un único conjunto de tipos que comparten los formularios, l
 Pyodide además habría sumado segundos de arranque en la primera exportación y un puente entre dos runtimes.
 
 Todos los exportadores parten de un mismo perfil resuelto (entradas buscadas, fechas formateadas, etiquetas
-aplicadas), así que cada formato muestra exactamente lo mismo que el PDF. LaTeX y Word reproducen el estilo incluido
-del perfil; un estilo propio es código Typst, así que para él salen como Legajo, y la exportación a Typst es la que lo
-conserva. Word se comprueba abriendo los archivos en LibreOffice, que usa las fuentes que el archivo lleva adentro: no
-alcanza con que sean paquetes válidos, y los tests sostienen la disposición igual a la de Typst.
+aplicadas), así que cada formato lleva los mismos datos que el PDF. LaTeX y Word reproducen el estilo incluido del
+perfil; un estilo propio es código Typst, así que para él salen como Legajo, y la exportación a Typst es la que lo
+conserva.
+
+LaTeX y Word salen igual de largos que el PDF. Cada espacio entre bloques sigue a cómo los junta Typst
+(`packages/core/src/export/flow.ts`), y el editor y la CLI le pasan a la exportación dónde corta Typst cada renglón
+(`measure.typ`). Arco, Rótulo y Portada son la excepción: ahí toman la disposición de otro estilo, y su largo puede
+cambiar. `scripts/length.sh` lo comprueba: para cada perfil de los proyectos de ejemplo y cada estilo incluido, compila
+el LaTeX con TeX Live, abre el Word en LibreOffice, que usa las fuentes que el archivo lleva adentro, y compara la
+cantidad de páginas con la del PDF de Typst (en esos tres, el del estilo del que toman la disposición).
 
 ### Astro en vez de Next.js
 
@@ -186,86 +192,6 @@ Las versiones viajan en el proyecto (`history`), no en un almacenamiento aparte:
 copia del proyecto es también una copia de su historia. Cada versión guarda el proyecto entero, no la diferencia con
 la anterior, porque así se lee y se restaura sin reconstruir nada; el raleo deja unas 80 en un año de uso diario, y
 las fotos se guardan una vez por contenido. Quedan fuera del deshacer, para que Ctrl+Z nunca borre una versión.
-
-## Qué está hecho
-
-- **El editor**: el banco de entradas y los perfiles, la vista previa en vivo con clic para editar y el indicador de
-  una página, validación en línea, guardado automático en IndexedDB que conserva el proyecto anterior cuando se
-  reemplaza y edita en una pestaña por vez, deshacer y rehacer, arrastrar y soltar con alternativa por teclado, una
-  paleta de comandos y recorte de la foto.
-- **Qué entra en cada perfil**: prioridades, largos, excepciones, un resumen corto y «Ajustar a una página».
-- **Nueve estilos**, una biblioteca de Typst compartida, «Editar en Typst» y un editor de estilos; temas de interfaz,
-  ampliables con un archivo JSON chico y validado o desde un script. Cada par de texto y fondo cumple el contraste
-  WCAG AA en todos los temas.
-- **Exportaciones** a PDF, JPG, Word, Typst, LaTeX, Markdown, JSON, JSON Resume y un `.zip` con todo, y «Abrir en
-  Overleaf», que manda la de LaTeX a overleaf.com solo cuando se toca. El Word lleva adentro las fuentes de Typst.
-  LaTeX y Word salen igual de largos que el PDF, salvo en Arco, Rótulo y Portada, que ahí toman la disposición de otro estilo: cada espacio entre bloques sale de cómo los junta
-  Typst (`packages/core/src/export/flow.ts`), y el editor y la CLI le pasan a la exportación dónde corta Typst cada
-  renglón (`measure.typ`). `scripts/length.sh` lo comprueba: para cada perfil de los proyectos de ejemplo y cada
-  estilo incluido, compila el LaTeX con TeX Live, abre el Word en LibreOffice y compara la cantidad de páginas con la
-  del PDF de Typst.
-- **Plantillas importadas**, de Typst y de LaTeX, y archivos de JSON Resume.
-- **La app web** en línea en [`bafif.github.io/foja/`](https://bafif.github.io/foja/), sin conexión e instalable, con
-  su interfaz para el teléfono. El deploy se corre a mano.
-- **La línea de comandos**, con `build`, `validate` e `import`, y un conversor desde los datos de cvgen. Está en npm
-  como [`@bafif/foja`](https://www.npmjs.com/package/@bafif/foja): `npm install -g @bafif/foja` da el comando `foja`.
-- **Los instaladores de escritorio**. Los paquetes de Linux están probados; los instaladores de Windows y macOS
-  todavía no se probaron, y no se publicó ninguna versión.
-- **Versiones** del proyecto, desactivadas por defecto: instantáneas al guardar que se ralean con el tiempo, versiones
-  con nombre, vista previa, comparación campo por campo y restauración que se deshace con Ctrl+Z.
-- **«Contanos un problema»**, en el editor y en la portada: un formulario de GitHub con la versión y el navegador ya
-  completos, o el formulario de contacto de mi página para quien no tiene cuenta. Nunca el CV.
-- **Español e inglés** en todo.
-
-## Qué viene después
-
-Primero lo que le falta al producto, en este orden. Las pruebas en dispositivos y cuentas reales pueden hacerse en
-cualquier momento, y cada canal se publica cuando lo que lleva está probado.
-
-### En el producto
-
-1. **Word sin las fuentes incrustadas.** El Word lleva adentro XCharter, convertida a TrueType, y Noto Sans. Un
-   programa que no lea las fuentes que lleva tiene que seguir mostrando una serif parecida.
-2. **Archivos en la app de escritorio**: abrir y guardar proyectos como archivos, con su propio tipo de archivo, y que
-   se actualice sola (salvo la de Flathub, que la actualiza Flatpak). Es la integración con el escritorio que pide
-   Flathub para aceptarla.
-
-### Pruebas en dispositivos y cuentas reales
-
-Los tests automáticos corren en Linux, con un Chromium que emula el teléfono sin las mañas de Safari ni un menú de
-compartir de verdad. Esto pide el aparato o la cuenta reales:
-
-- **Teléfonos**: en un Android con Chrome y en un iPhone con Safari y con Chrome, instalarla siguiendo los pasos que
-  muestra la app, editar, exportar a través del menú de compartir y usarla sin conexión.
-- **Microsoft Word**: abrir las exportaciones a Word, que hasta ahora se comprobaron solo en LibreOffice.
-- **Overleaf**: probar «Abrir en Overleaf» con una cuenta; los tests comprueban lo que se manda, pero interceptan el
-  envío.
-- **Windows y macOS**: instalar y abrir la app de escritorio con los instaladores, que se arman pero todavía no se
-  probaron.
-
-### Publicación
-
-1. **Microsoft Store**: empaquetar la PWA publicada como MSIX con PWABuilder, desde una cuenta individual gratuita de
-   Partner Center. El manifest ya tiene lo que PWABuilder pide y recomienda: id, íconos, captura, categorías y abrir
-   la ventana que ya está abierta.
-2. **La app de escritorio**: la primera versión en GitHub Releases, una vez probados los instaladores; después AUR, un
-   Flatpak compilado desde el código fuente y la postulación a Flathub, y SignPath Foundation para Windows cuando el
-   proyecto califique.
-3. **Paquete para Android**: el mismo shell de Tauri 2 compilado para Android, como APK en GitHub Releases y, si
-   califica, en F-Droid. En iPhone la app sigue siendo la PWA (ver los canales de distribución más arriba).
-
-### Limitaciones conocidas
-
-- Una plantilla LaTeX importada se ve en la vista previa sin el clic para editar ni las marcas de lo que se pasa de la
-  página, y de las que necesitan LuaLaTeX se importan solo los datos.
-- La línea de comandos no compila LaTeX: escribe el `.tex` lleno.
-
-### A largo plazo
-
-Un editor de Typst general, gráfico y en vivo, pensado alrededor de la libertad: juntás bloques (texto, listas,
-entradas, imágenes, formas), los acomodás en la página y la plantilla los convierte en Typst. El CV es el primer
-producto montado sobre esa idea. Los bloques con tipo del modelo de datos dejan la puerta abierta sin tener que
-construirlo ahora; hasta entonces todo sigue enfocado en CV.
 
 ## Nombre y direcciones
 

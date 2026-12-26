@@ -76,7 +76,7 @@ Todo el editor, paso a paso, está en la [guía de uso](docs/guide.es.md).
 
 ¿Algo no anduvo, o falta algo? [Abrí un issue](https://github.com/bafif/foja/issues/new?template=problema.yml) o, sin
 cuenta de GitHub, usá el [formulario de contacto](https://bafif.github.io/#contacto) de mi página. Lo que sigue está en la
-[hoja de ruta](docs/ROADMAP.es.md).
+[hoja de ruta](ROADMAP.es.md).
 
 ## Más documentación
 
@@ -89,7 +89,8 @@ cuenta de GitHub, usá el [formulario de contacto](https://bafif.github.io/#cont
 - [Línea de comandos](packages/cli/README.es.md): `foja build`, `validate` e `import`.
 - [Desarrollo](docs/development.es.md): la estructura del repositorio, los contenedores, los tests, el deploy y las
   versiones de escritorio.
-- [Hoja de ruta](docs/ROADMAP.es.md): principios, decisiones y su porqué, y qué viene después.
+- [Cómo está pensada](docs/design.es.md): para qué está Foja, sus principios y las decisiones de fondo con su porqué.
+- [Hoja de ruta](ROADMAP.es.md): qué viene, en orden, qué falta probar y dónde se va a publicar.
 - [cvgen](cvgen/README.es.md): donde empezó Foja, el CV de su autor como datos y sus generadores en Python (a través
   de LaTeX) y en C.
 

@@ -73,7 +73,7 @@ The whole editor, step by step, is in the [user guide](docs/guide.md).
 
 Something did not work, or is missing? [Open an issue](https://github.com/bafif/foja/issues/new?template=problem.yml)
 or, without a GitHub account, use the [contact form](https://bafif.github.io/en/#contacto) on my site. What comes next is
-in the [roadmap](docs/ROADMAP.md).
+in the [roadmap](ROADMAP.md).
 
 ## More documentation
 
@@ -84,7 +84,8 @@ in the [roadmap](docs/ROADMAP.md).
 - [Command line](packages/cli/README.md): `foja build`, `validate` and `import`.
 - [Development](docs/development.md): the repository's layout, the containers, the tests, the deploy and the
   desktop builds.
-- [Roadmap](docs/ROADMAP.md): principles, decisions and their reasons, and what comes next.
+- [How it is designed](docs/design.md): what Foja is for, its principles and the main decisions with their reasons.
+- [Roadmap](ROADMAP.md): what comes next, in order, what is still to be tried and where it will be published.
 - [cvgen](cvgen/README.md): where Foja started, the author's CV as data and its generators in Python (through LaTeX)
   and in C.
 
