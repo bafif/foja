@@ -32,7 +32,7 @@ import { ReportDialog } from "./ReportDialog";
 import { ThemeMenu } from "./ThemeMenu";
 import { startThemes } from "./themes";
 import { install, installed, ios, keepStorage, useInstall } from "./device";
-import { openLinksOutside } from "./desktop";
+import { desktop, openLinksOutside } from "./desktop";
 
 startThemes();
 openLinksOutside();
@@ -334,7 +334,8 @@ function TopBar({ onExport, onReport }: { onExport: () => void; onReport: () => 
   return (
     <header className="foja-touch relative flex items-center gap-1 border-b border-line bg-surface px-2 py-1 sm:gap-2 sm:px-3 lg:flex-wrap lg:py-2">
       {/* On a phone the bar keeps only what is used all the time; the name of the app goes. */}
-      <a href={import.meta.env.BASE_URL} className="mr-1 hidden font-heading text-xl font-semibold tracking-wide text-accent sm:inline lg:mr-2">
+      {/* In the desktop app it leads nowhere: the landing page has no way back there. */}
+      <a href={desktop() ? undefined : import.meta.env.BASE_URL} className="mr-1 hidden font-heading text-xl font-semibold tracking-wide text-accent sm:inline lg:mr-2">
         {t.appName}
       </a>
       <label className="flex min-w-0 flex-1 items-center gap-1 text-sm lg:flex-none">
