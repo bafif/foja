@@ -44,8 +44,8 @@ icon and offline:
 - **On iPhone and iPad**, in Safari or Chrome: “Share → More → Add to Home Screen”. If your CV lives on an iPhone,
   install it: iOS deletes what a site saved after a week without opening it, unless it is on the Home Screen.
 
-There are also a desktop app and a command line, not published yet (see [Status](#status)): the
-[user guide](docs/guide.md#the-desktop-app) and the [command line's README](packages/cli/README.md) describe them.
+There is also a [command line](packages/cli/README.md) on npm, `npm install -g @bafif/foja`, and a
+[desktop app](docs/guide.md#the-desktop-app), not published yet (see [Status](#status)).
 
 ## How to use it
 
@@ -63,12 +63,15 @@ The whole editor, step by step, is in the [user guide](docs/guide.md).
 
 - **Web editor:** online, on computers and phones. On phones it is tested in an emulated phone in Chromium; the full
   test on a real Android and a real iPhone is still to be done.
-- **Exports:** Word is checked by opening it in LibreOffice, not yet in Microsoft Word. Word and LaTeX lay the text
-  out a little differently from Typst, so a CV that just fits in the PDF can run a few lines over; making them match
-  is next on the [roadmap](docs/ROADMAP.md).
+- **Exports:** Word and LaTeX come out with as many pages as the PDF in every built-in style. Word is checked by
+  opening it in LibreOffice, not yet in Microsoft Word.
 - **Desktop app:** the Linux packages are built and tried; the Windows and macOS installers are built but have not
   been tried. No version has been published yet.
-- **Command line:** works from a clone of the repository; it is not on npm yet.
+- **Command line:** on npm, as [`@bafif/foja`](https://www.npmjs.com/package/@bafif/foja).
+
+Something did not work, or is missing? [Open an issue](https://github.com/bafif/foja/issues/new?template=problem.yml)
+or, without a GitHub account, use the [contact form](https://bafif.github.io/en/#contacto) on my site. What comes next is
+in the [roadmap](docs/ROADMAP.md).
 
 ## More documentation
 

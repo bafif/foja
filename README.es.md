@@ -46,9 +46,8 @@ su ícono y sin conexión:
 - **En iPhone y iPad**, en Safari o Chrome: «Compartir → Más → Agregar a inicio». Si tu CV vive en un iPhone, instalalo:
   iOS borra lo que guardó un sitio cuando pasa una semana sin abrirse, salvo que esté en la pantalla de inicio.
 
-También hay una app de escritorio y una línea de comandos, todavía sin publicar (ver [Estado](#estado)): las
-describen la [guía de uso](docs/guide.es.md#la-app-de-escritorio) y el
-[README de la línea de comandos](packages/cli/README.es.md).
+También hay una [línea de comandos](packages/cli/README.es.md) en npm, `npm install -g @bafif/foja`, y una
+[app de escritorio](docs/guide.es.md#la-app-de-escritorio), todavía sin publicar (ver [Estado](#estado)).
 
 ## Cómo se usa
 
@@ -67,12 +66,15 @@ Todo el editor, paso a paso, está en la [guía de uso](docs/guide.es.md).
 
 - **Editor web:** en línea, en computadoras y celulares. En el celular se prueba con un teléfono emulado en Chromium;
   falta la prueba completa en un Android y un iPhone de verdad.
-- **Exportaciones:** Word se comprueba abriéndolo en LibreOffice, todavía no en Microsoft Word. Word y LaTeX
-  acomodan el texto un poco distinto que Typst, así que un CV que entra justo en el PDF puede pasarse unas líneas;
-  igualarlos es lo próximo en la [hoja de ruta](docs/ROADMAP.es.md).
+- **Exportaciones:** Word y LaTeX salen con las mismas páginas que el PDF en todos los estilos de Foja. Word se
+  comprueba abriéndolo en LibreOffice, todavía no en Microsoft Word.
 - **App de escritorio:** los paquetes de Linux se arman y están probados; los instaladores de Windows y macOS se arman,
   pero todavía no se probaron. Todavía no se publicó ninguna versión.
-- **Línea de comandos:** funciona desde una copia del repositorio; todavía no está en npm.
+- **Línea de comandos:** en npm, como [`@bafif/foja`](https://www.npmjs.com/package/@bafif/foja).
+
+¿Algo no anduvo, o falta algo? [Abrí un issue](https://github.com/bafif/foja/issues/new?template=problema.yml) o, sin
+cuenta de GitHub, usá el [formulario de contacto](https://bafif.github.io/#contacto) de mi página. Lo que sigue está en la
+[hoja de ruta](docs/ROADMAP.es.md).
 
 ## Más documentación
 
