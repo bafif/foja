@@ -2,15 +2,17 @@
 // DevTools protocol (no dependencies), waits for the page to finish and prints its timings.
 //
 //   node scripts/bench.mjs [url] [runs] [screenshot.png]
-//   CHROME=google-chrome-stable node scripts/bench.mjs http://127.0.0.1:8090/bench 50
+//   CHROME=chromium node scripts/bench.mjs http://127.0.0.1:8090/bench 50
 
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const [url = "http://127.0.0.1:8090/bench", runs = "50", screenshot] = process.argv.slice(2);
-const chrome = process.env.CHROME ?? "google-chrome-unstable";
+const installed = (name) => spawnSync("sh", ["-c", `command -v ${name}`]).status === 0;
+const chrome = process.env.CHROME ?? ["google-chrome", "google-chrome-beta", "chromium"].find(installed);
+if (!chrome) throw new Error("no Chrome or Chromium found: give its command in CHROME");
 const port = 9300 + Math.floor(Math.random() * 500);
 const profile = mkdtempSync(join(tmpdir(), "foja-bench-"));
 
@@ -89,5 +91,6 @@ try {
   if (consoleLines.length) console.error("console:\n" + consoleLines.join("\n"));
   ws.close();
   browser.kill();
+  await new Promise((resolve) => browser.once("exit", resolve)); // Chrome writes in its profile until it ends
   rmSync(profile, { recursive: true, force: true });
 }
