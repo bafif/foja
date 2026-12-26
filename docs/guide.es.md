@@ -25,8 +25,9 @@ Abrí el editor y elegí una de estas opciones:
   se conecta a nada): se agrega a mano.
 
 Tu trabajo se guarda en el navegador a medida que avanzás («Guardado» en el encabezado). **Ctrl+S** guarda en el
-momento. Reemplazar el proyecto (nuevo, ejemplo, importar) no pierde el anterior: **Proyecto ▾ → Recuperar el proyecto
-anterior** lo trae de vuelta. Cada tanto exportá el proyecto como JSON para tener una copia fuera del navegador.
+momento. Reemplazar el proyecto (nuevo, ejemplo, importar) guarda el que tenías abierto: **Proyecto ▾ → Recuperar el
+proyecto anterior** lo trae de vuelta. Se guarda solo el último, así que exportá tu proyecto como JSON antes de abrir
+otro, y también cada tanto, para tener una copia fuera del navegador.
 
 **Proyecto ▾ → Versiones** guarda la historia del proyecto, si la activás: una instantánea cada vez que se guarda y las
 versiones con nombre que guardes vos (por ejemplo, «Enviado a Acme» al mandar el CV). De cada una ves cómo se veía el
@@ -119,8 +120,8 @@ Una plantilla LaTeX se lee igual: las macros que define (`\newcommand`, `\def`),
 una y otra vez, sus `\section`, los `\item` debajo de cada llamada y la llamada antes de la primera sección (el
 encabezado). Su aspecto es la plantilla misma: Foja escribe su `.tex` con el CV en lugar del contenido de ejemplo, a
 través de las macros de la plantilla, y lo compila con LaTeX en el navegador: pdfLaTeX, o XeLaTeX para una plantilla que
-elige sus fuentes por nombre (`fontspec`, `polyglossia` o `% !TEX program = xelatex`). La primera vez eso baja unos 9 MB
-(6 MB para XeLaTeX) y tarda unos segundos; después un cambio se ve en uno o dos segundos, igual más lento que con Typst.
+elige sus fuentes por nombre (`fontspec`, `polyglossia` o `% !TEX program = xelatex`). La primera vez eso baja unos 21 MB
+(19 MB para XeLaTeX) y tarda unos segundos; después un cambio se ve en uno o dos segundos, igual más lento que con Typst.
 Hay un grupo de paquetes comunes (entre ellos los íconos de FontAwesome 5); LuaLaTeX no está, así que de algunas
 plantillas se importan los datos pero no el aspecto. Para XeLaTeX, Foja trae Latin Modern: una fuente que la plantilla
 pide por nombre y Foja no tiene aparece en **Estilo y diseño → Fuentes de la plantilla**, donde subís sus archivos
@@ -145,10 +146,10 @@ entra. Lo que manda el largo va sin marca; una casilla que cambiás es una excep
 si la volvés a cambiar vuelve a la regla. El perfil puede tener además un **resumen corto**, que se usa con el largo
 Corto (o siempre, o nunca, según **Resumen que usa**).
 
-Cada perfil guarda su largo, sus excepciones y su resumen corto, y **Duplicar** los copia. LaTeX, Word, Markdown, JSON y
-JSON Resume eligen exactamente lo mismo que muestra el PDF. El ejemplo trae tres perfiles, cada uno con su estilo y su
-largo: programador (Legajo, Normal), docente de matemática, física y electrónica (Claustro, Corto) y técnico electrónico
-(Banda, Completo).
+Cada perfil guarda su largo, sus excepciones y su resumen corto, y **Duplicar** los copia. LaTeX, Word, Markdown y JSON
+Resume llevan las mismas entradas que el PDF. El `.zip` de Typst y el JSON llevan el proyecto entero, con todos los
+perfiles. El ejemplo trae tres, cada uno con su estilo y su largo: programador (Legajo, Normal), docente de matemática,
+física y electrónica (Claustro, Corto) y técnico electrónico (Banda, Completo).
 
 **Ajustar a una página** compila el perfil y, mientras ocupe más de una página, lo achica de a un paso y en un orden
 fijo: el largo un paso más abajo, después el resumen corto, después lo extra que las excepciones todavía muestran,
@@ -204,9 +205,9 @@ abajo el resto: crear, duplicar o borrar un perfil, el proyecto, el idioma, la a
 ## La app de escritorio
 
 Foja también viene como app para Linux, Windows y macOS. Sus instaladores van en la [página de
-releases](https://github.com/bafif/foja/releases) con cada versión; la primera todavía no se publicó. Es el mismo editor
-en una ventana propia: funciona sin conexión desde el principio, las exportaciones abren el diálogo **Guardar como** del
-sistema y los links se abren en tu navegador.
+releases](https://github.com/bafif/foja/releases) con cada versión, y el [estado del README](../README.es.md#estado) dice
+si ya hay una. Es el mismo editor en una ventana propia: funciona sin conexión desde el principio, las exportaciones
+abren el diálogo **Guardar como** del sistema y los links se abren en tu navegador.
 
 - **Linux:** el `.deb` para Debian, Ubuntu y sus derivadas (`sudo apt install ./Foja_*.deb`), el `.rpm` para Fedora y
   openSUSE (`sudo dnf install ./Foja-*.rpm`), o el AppImage, que anda sin instalar: hacelo ejecutable (`chmod +x
@@ -222,8 +223,8 @@ importalo. Todavía no se actualiza sola: instalá la versión nueva encima de l
 
 ## Privacidad y almacenamiento
 
-- No se manda nada a ningún lado: el proyecto vive en este navegador (IndexedDB) y en los archivos que exportás. No hay
-  cuentas.
+- Tu CV vive en este navegador (IndexedDB) y en los archivos que exportás. Foja lo manda afuera en un solo caso: cuando
+  tocás **Abrir en Overleaf**, que lo lleva a overleaf.com. No hay cuentas.
 - El editor funciona sin conexión una vez que lo abriste.
 - Foja edita en una pestaña por vez, así dos pestañas nunca se pisan; una segunda pestaña te ofrece tomar el control.
 

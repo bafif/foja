@@ -71,8 +71,8 @@ Todo el editor, paso a paso, está en la [guía de uso](docs/guide.es.md).
   LibreOffice, todavía no en Microsoft Word.
 - **App de escritorio:** los paquetes de Linux se arman y están probados; los instaladores de Windows y macOS se arman,
   pero todavía no se probaron. Todavía no se publicó ninguna versión.
-- **Línea de comandos:** en npm, como [`@bafif/foja`](https://www.npmjs.com/package/@bafif/foja). La versión
-  0.1.0 es anterior al editor web: su Word y su LaTeX todavía pueden pasarse unas líneas del PDF.
+- **Línea de comandos:** en npm, como [`@bafif/foja`](https://www.npmjs.com/package/@bafif/foja). La versión 0.1.0
+  salió antes que lo último del editor: su Word y su LaTeX todavía pueden pasarse unas líneas del PDF.
 
 ¿Algo no anduvo, o falta algo? [Abrí un issue](https://github.com/bafif/foja/issues/new?template=problema.yml) o, sin
 cuenta de GitHub, usá el [formulario de contacto](https://bafif.github.io/#contacto) de mi página. Lo que sigue está en la

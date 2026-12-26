@@ -24,9 +24,9 @@ Open the editor and pick one of:
   become skill groups. A photo on the web is not downloaded (Foja connects to nothing): add it by hand.
 
 Your work is saved in the browser as you go ("Saved" in the header). **Ctrl+S** saves at once.
-Replacing the project (new, example, import) keeps the previous one: **Project ▾ → Restore the
-previous project** brings it back. Export the project as JSON now and then to keep a copy outside
-the browser.
+Replacing the project (new, example, import) keeps the one you had open: **Project ▾ → Restore the
+previous project** brings it back. Only the last one is kept, so export your project as JSON before
+opening another, and now and then too, to have a copy outside the browser.
 
 **Project ▾ → Versions** keeps the history of the project, if you turn it on: a snapshot every time it is saved and the
 named versions you save yourself (for instance, "Sent to Acme" when you send the CV). For each one you see how the
@@ -127,7 +127,7 @@ call before the first section (the header). Its look is the template itself: Foj
 `.tex` with the CV in place of the sample content, through the template's own macros, and
 compiles it with LaTeX in the browser: pdfLaTeX, or XeLaTeX for a template that picks its fonts
 by name (`fontspec`, `polyglossia`, or `% !TEX program = xelatex`). The first time, that downloads
-about 9 MB (6 MB for XeLaTeX) and takes a few seconds; after that a change shows in a second or
+about 21 MB (19 MB for XeLaTeX) and takes a few seconds; after that a change shows in a second or
 two, still slower than with Typst. There is a set of common packages (FontAwesome 5's icons among
 them); LuaLaTeX is not there, so some templates import their data but not their look. For XeLaTeX,
 Foja brings Latin Modern: a font the template asks for by name and Foja lacks is named in **Style
@@ -154,9 +154,10 @@ profile, marked as such, and clicking it back returns it to the rule. The profil
 **short summary**, used with the Short length (or always, or never, as **Summary used** says).
 
 Each profile keeps its own length, exceptions and short summary, and **Duplicate** copies them.
-LaTeX, Word, Markdown, JSON and JSON Resume pick exactly what the PDF shows. The example comes with three
-profiles, each with its own style and length: programmer (Legajo, Normal), mathematics, physics
-and electronics teacher (Claustro, Short) and electronics technician (Banda, Full).
+LaTeX, Word, Markdown and JSON Resume carry the same entries as the PDF. The Typst `.zip` and the JSON
+carry the whole project, with every profile. The example comes with three, each with its own style and
+length: programmer (Legajo, Normal), mathematics, physics and electronics teacher (Claustro, Short) and
+electronics technician (Banda, Full).
 
 **Fit to one page** compiles the profile and, while it takes more than one page, makes it shorter
 one step at a time, in a fixed order: the length one step down, then the short summary, then the
@@ -214,9 +215,9 @@ and the command palette.
 ## The desktop app
 
 Foja also comes as an app for Linux, Windows and macOS. Its installers go on the
-[releases page](https://github.com/bafif/foja/releases) with each version; the first one has not been published
-yet. It is the same editor in a window of its own: it works
-offline from the start, exports open the system's **Save as** dialog, and links open in your browser.
+[releases page](https://github.com/bafif/foja/releases) with each version, and the
+[status in the README](../README.md#status) says whether there is one yet. It is the same editor in a window of its
+own: it works offline from the start, exports open the system's **Save as** dialog, and links open in your browser.
 
 - **Linux:** the `.deb` for Debian, Ubuntu and their derivatives (`sudo apt install ./Foja_*.deb`), the `.rpm` for
   Fedora and openSUSE (`sudo dnf install ./Foja-*.rpm`), or the AppImage, which runs without installing: make it
@@ -232,8 +233,8 @@ import it. It does not update itself yet: install the new version over the old o
 
 ## Privacy and storage
 
-- Nothing is sent anywhere: the project lives in this browser (IndexedDB) and in the files you
-  export. There are no accounts.
+- Your CV lives in this browser (IndexedDB) and in the files you export. Foja sends it out in one
+  case only: when you press **Open in Overleaf**, which takes it to overleaf.com. There are no accounts.
 - The editor works offline once it has been opened.
 - Foja edits in one tab at a time, so two tabs never overwrite each other; a second tab offers to
   take over.

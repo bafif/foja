@@ -68,8 +68,8 @@ The whole editor, step by step, is in the [user guide](docs/guide.md).
   not yet in Microsoft Word.
 - **Desktop app:** the Linux packages are built and tried; the Windows and macOS installers are built but have not
   been tried. No version has been published yet.
-- **Command line:** on npm, as [`@bafif/foja`](https://www.npmjs.com/package/@bafif/foja). Version 0.1.0 is
-  older than the web editor: its Word and LaTeX can still run a few lines longer than the PDF.
+- **Command line:** on npm, as [`@bafif/foja`](https://www.npmjs.com/package/@bafif/foja). Version 0.1.0 came out
+  before the editor's latest changes: its Word and LaTeX can still run a few lines longer than the PDF.
 
 Something did not work, or is missing? [Open an issue](https://github.com/bafif/foja/issues/new?template=problem.yml)
 or, without a GitHub account, use the [contact form](https://bafif.github.io/en/#contacto) on my site. What comes next is

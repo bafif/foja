@@ -231,7 +231,7 @@ export const es = {
     title: "Importar una plantilla Typst o LaTeX",
     hint: "Subí un .typ, un .tex, un .zip o un .tar.gz. Foja lee la plantilla con reglas fijas, sin IA: propone qué argumento de cada macro es cada campo y vos lo corregís. El código de la plantilla no se ejecuta fuera del compilador de Typst o de LaTeX.",
     latex: (xetex: boolean) =>
-      `Es una plantilla ${xetex ? "XeLaTeX" : "LaTeX"}: su aspecto se compila con ${xetex ? "XeLaTeX" : "pdfLaTeX"} en el navegador. La primera vez Foja baja unos ${xetex ? 6 : 9} MB y arma el formato de LaTeX, que tarda unos segundos; después queda guardado. Trae los paquetes comunes${xetex ? "; si la plantilla pide fuentes que Foja no trae, después se suben en Estilo y diseño" : ""}. Con una plantilla Typst, la vista previa anda más rápido.`,
+      `Es una plantilla ${xetex ? "XeLaTeX" : "LaTeX"}: su aspecto se compila con ${xetex ? "XeLaTeX" : "pdfLaTeX"} en el navegador. La primera vez Foja baja unos ${xetex ? 19 : 21} MB y arma el formato de LaTeX, que tarda unos segundos; después queda guardado. Trae los paquetes comunes${xetex ? "; si la plantilla pide fuentes que Foja no trae, después se suben en Estilo y diseño" : ""}. Con una plantilla Typst, la vista previa anda más rápido.`,
     file: "Archivo de la plantilla",
     missing: (list: string) =>
       `La plantilla usa paquetes que no vinieron en el archivo: ${list}. Foja no los baja de internet. Para importar el aspecto, subí un .zip que los traiga (la carpeta de cada paquete, con su typst.toml); los datos se pueden importar igual.`,
@@ -639,7 +639,7 @@ export const en: Strings = {
     title: "Import a Typst or LaTeX template",
     hint: "Upload a .typ, a .tex, a .zip or a .tar.gz. Foja reads the template with fixed rules, no AI: it proposes which argument of each macro is which field, and you correct it. The template's code does not run outside the Typst or LaTeX compiler.",
     latex: (xetex: boolean) =>
-      `This is a ${xetex ? "XeLaTeX" : "LaTeX"} template: its look is compiled with ${xetex ? "XeLaTeX" : "pdfLaTeX"} in the browser. The first time, Foja downloads about ${xetex ? 6 : 9} MB and makes LaTeX's format, which takes a few seconds; after that it is kept. It brings the common packages${xetex ? "; fonts the template asks for that Foja does not bring are uploaded afterwards in Style and layout" : ""}. With a Typst template, the preview is faster.`,
+      `This is a ${xetex ? "XeLaTeX" : "LaTeX"} template: its look is compiled with ${xetex ? "XeLaTeX" : "pdfLaTeX"} in the browser. The first time, Foja downloads about ${xetex ? 19 : 21} MB and makes LaTeX's format, which takes a few seconds; after that it is kept. It brings the common packages${xetex ? "; fonts the template asks for that Foja does not bring are uploaded afterwards in Style and layout" : ""}. With a Typst template, the preview is faster.`,
     file: "Template file",
     missing: (list: string) =>
       `The template uses packages that did not come in the file: ${list}. Foja does not download them. To import the look, upload a .zip that brings them (each package's folder, with its typst.toml); the data can be imported anyway.`,
