@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 
 // The link preview images are for the apps that show a shared link (X, WhatsApp...), never for the site itself.
 // LaTeX (public/latex/) is downloaded only when a LaTeX template is used, and cached by its own worker.
-const SKIP = [/^sw\.js$/, /^spike\//, /\.map$/, /^og(\.en)?\.jpg$/, /^latex\//];
+const SKIP = [/^sw\.js$/, /\.map$/, /^og(\.en)?\.jpg$/, /^latex\//];
 
 function files(dir, root = dir) {
   return readdirSync(dir).flatMap((name) => {

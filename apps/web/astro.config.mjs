@@ -14,13 +14,23 @@ const typstPackages = [
 // updates with its installer, and a CSP that lets the page talk to the app.
 const desktop = process.env.FOJA_DESKTOP === "1";
 
+// The page scripts/bench.mjs measures the preview with; the dev server has it and the published site does not.
+const bench = {
+  name: "foja-bench",
+  hooks: {
+    "astro:config:setup": ({ command, injectRoute }) => {
+      if (command === "dev") injectRoute({ pattern: "/bench", entrypoint: new URL("./dev/bench.astro", import.meta.url) });
+    },
+  },
+};
+
 export default defineConfig({
   // GitHub Pages serves the site under /foja/; the dev server, the desktop app and a custom domain use /.
   base: process.env.FOJA_BASE ?? "/",
   // For the absolute links between the Spanish and English landing pages.
   site: "https://bafif.github.io",
   // csp first: the service worker caches the pages as they end up.
-  integrations: [react(), csp({ desktop }), ...(desktop ? [] : [serviceWorker()])],
+  integrations: [react(), bench, csp({ desktop }), ...(desktop ? [] : [serviceWorker()])],
   devToolbar: { enabled: false },
   vite: {
     // A production build next to a running dev server uses its own cache, or it would leave the

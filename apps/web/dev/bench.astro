@@ -1,14 +1,14 @@
 ---
-// Phase 0 spike: edit the project JSON, see the Typst output. `?bench=N` runs N edits in a row
+// Only in the dev server, at /bench: edit the project JSON, see the Typst output. `?bench=N` runs N edits in a row
 // and prints the timings (used by scripts/bench.mjs).
-import project from "../../../../examples/fictional.project.json?raw";
+import project from "../../../examples/fictional.project.json?raw";
 ---
 
 <html lang="es">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Foja — spike</title>
+    <title>Foja — bench</title>
     <style>
       body { margin: 0; font: 14px system-ui, sans-serif; display: grid; grid-template-columns: minmax(20rem, 1fr) 2fr; height: 100vh; }
       aside { display: flex; flex-direction: column; gap: .5rem; padding: .75rem; border-right: 1px solid #ccc; min-height: 0; }
@@ -29,9 +29,9 @@ import project from "../../../../examples/fictional.project.json?raw";
     <main><div id="preview"></div></main>
 
     <script>
-      import type { WorkerReply, WorkerRequest } from "../lib/typst.worker";
+      import type { WorkerReply, WorkerRequest } from "../src/lib/typst.worker";
 
-      const worker = new Worker(new URL("../lib/typst.worker.ts", import.meta.url), { type: "module" });
+      const worker = new Worker(new URL("../src/lib/typst.worker.ts", import.meta.url), { type: "module" });
       const editor = document.querySelector<HTMLTextAreaElement>("#project")!;
       const select = document.querySelector<HTMLSelectElement>("#perfil")!;
       const preview = document.querySelector<HTMLDivElement>("#preview")!;
