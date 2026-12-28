@@ -73,10 +73,10 @@ The tests fail when one is missing.
   `main` only runs the tests and the build (*CI*).
 - **The desktop app** (`apps/desktop`) is a Tauri 2 window around the site built with `FOJA_DESKTOP=1`, which leaves out
   the service worker. `scripts/desktop.sh` builds it for Linux in a container (a `.deb`, an `.rpm` and an AppImage, in
-  `.out/desktop/`); run `scripts/latex-assets.sh` once before, or the app has no LaTeX. The installers for every system
-  come from the *Desktop installers* workflow, run by hand: it builds them on GitHub's Linux, Windows and macOS runners
-  and leaves them on a draft release of the version in `apps/desktop/package.json`, which `src-tauri/Cargo.toml`
-  repeats. Publishing that release creates its tag; its text is `.github/release-notes.md`.
+  `.out/desktop/`); run `scripts/latex-assets.sh` once before, or the app has no LaTeX. What is
+  published comes from the *Desktop installers* workflow, run by hand: it builds the Linux packages on GitHub's runners
+  (with `systems` set to `all`, the Windows and macOS installers too) and leaves them on a draft release of the version
+  in `apps/desktop/package.json`, which `src-tauri/Cargo.toml` repeats, in place of what the draft had. Publishing that release creates its tag; its text is `.github/release-notes.md`.
 - **The CLI on npm** (`@bafif/foja`): `scripts/cli-pack.sh` builds the package in a container, in `.out/cli/`, and
   `npm publish .out/cli/bafif-foja-<version>.tgz` publishes it without building anything on the host. The version is the
   one in `packages/cli/package.json`.

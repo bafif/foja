@@ -212,19 +212,14 @@ abajo el resto: crear, duplicar o borrar un perfil, el proyecto, el idioma, la a
 
 ## La app de escritorio
 
-Foja también viene como app para Linux, Windows y macOS. Sus instaladores van en la [página de
-releases](https://github.com/bafif/foja/releases) con cada versión, y el [estado del README](../README.es.md#estado) dice
-si ya hay una. Es el mismo editor en una ventana propia: funciona sin conexión desde el principio, las exportaciones
-abren el diálogo **Guardar como** del sistema y los links se abren en tu navegador.
+Foja también viene como app para Linux, en la [página de releases](https://github.com/bafif/foja/releases). Es el mismo
+editor en una ventana propia: funciona sin conexión desde el principio, las exportaciones abren el diálogo **Guardar
+como** del sistema y los links se abren en tu navegador. En Windows y macOS, instalá la web desde el navegador: también
+se abre en su ventana y funciona sin conexión.
 
 - **Linux:** el `.deb` para Debian, Ubuntu y sus derivadas (`sudo apt install ./Foja_*.deb`), el `.rpm` para Fedora y
   openSUSE (`sudo dnf install ./Foja-*.rpm`), o el AppImage, que anda sin instalar: hacelo ejecutable (`chmod +x
   Foja_*.AppImage`) y abrilo.
-- **Windows:** `Foja_…_x64-setup.exe` la instala para tu usuario, sin pedir administrador. El instalador no está
-  firmado, así que Windows dice que no lo conoce: **Más información → Ejecutar de todas formas**.
-- **macOS:** abrí el `.dmg` y arrastrá Foja a Aplicaciones; anda en Macs con Apple silicon o Intel y macOS 11 o
-  posterior. Apple no la certificó (eso cuesta plata), así que la primera vez macOS no la abre: andá a **Ajustes del
-  Sistema → Privacidad y seguridad** y tocá **Abrir igualmente** al lado del aviso sobre Foja.
 
 La app guarda sus proyectos aparte de los del navegador: para pasar un proyecto de uno al otro, exportalo como JSON e
 importalo. Todavía no se actualiza sola: instalá la versión nueva encima de la vieja, y tus proyectos quedan.

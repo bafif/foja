@@ -48,7 +48,8 @@ La web ya está en línea y se instala como app en computadoras y teléfonos. Ca
 lleva está probado; por qué se eligió cada uno está en
 [cómo está pensada](docs/design.es.md#canales-de-distribución-gratuitos).
 
-1. **La app de escritorio**, en GitHub Releases, una vez probados los instaladores. Después, AUR, un Flatpak compilado
+1. **La app de escritorio**, en GitHub Releases: primero la de Linux, y las de Windows y macOS cuando se prueben sus
+   instaladores. Después, AUR, un Flatpak compilado
    desde el código fuente con la postulación a Flathub, y SignPath Foundation para Windows cuando el proyecto califique.
 2. **Microsoft Store**: la web empaquetada como MSIX con PWABuilder, desde una cuenta individual gratuita. El manifest ya
    tiene lo que PWABuilder pide y recomienda.

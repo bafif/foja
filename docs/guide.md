@@ -220,19 +220,13 @@ and the command palette.
 
 ## The desktop app
 
-Foja also comes as an app for Linux, Windows and macOS. Its installers go on the
-[releases page](https://github.com/bafif/foja/releases) with each version, and the
-[status in the README](../README.md#status) says whether there is one yet. It is the same editor in a window of its
-own: it works offline from the start, exports open the system's **Save as** dialog, and links open in your browser.
+Foja also comes as an app for Linux, on the [releases page](https://github.com/bafif/foja/releases). It is the same editor in a window of its
+own: it works offline from the start, exports open the system's **Save as** dialog, and links open in your browser. On
+Windows and macOS, install the web app from the browser: it opens in its own window and works offline too.
 
 - **Linux:** the `.deb` for Debian, Ubuntu and their derivatives (`sudo apt install ./Foja_*.deb`), the `.rpm` for
   Fedora and openSUSE (`sudo dnf install ./Foja-*.rpm`), or the AppImage, which runs without installing: make it
   executable (`chmod +x Foja_*.AppImage`) and open it.
-- **Windows:** `Foja_…_x64-setup.exe` installs it for your user, without asking for an administrator. The installer
-  is not signed, so Windows says it does not know it: **More info → Run anyway**.
-- **macOS:** open the `.dmg` and drag Foja to Applications; it runs on Apple silicon and Intel Macs with macOS 11 or
-  later. Apple has not notarised it (that costs money), so the first time macOS will not open it: go to **System
-  Settings → Privacy & Security** and click **Open Anyway** next to the message about Foja.
 
 The app keeps its projects apart from the browser's: to take a project from one to the other, export it as JSON and
 import it. It does not update itself yet: install the new version over the old one, and your projects stay.

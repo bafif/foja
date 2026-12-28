@@ -76,9 +76,10 @@ otro. Los tests fallan si falta alguno.
 - **La app de escritorio** (`apps/desktop`) es una ventana de Tauri 2 alrededor del sitio generado con
   `FOJA_DESKTOP=1`, que deja afuera el service worker. `scripts/desktop.sh` la compila para Linux en un contenedor (un
   `.deb`, un `.rpm` y un AppImage, en `.out/desktop/`); antes hay que correr una vez `scripts/latex-assets.sh`, o la
-  app queda sin LaTeX. Los instaladores de todos los sistemas salen del workflow *Desktop installers*, que se corre a
-  mano: los arma en los runners de Linux, Windows y macOS de GitHub y los deja en un borrador de release de la versión
-  de `apps/desktop/package.json`, que `src-tauri/Cargo.toml` repite. Al publicar esa release se crea su tag; su texto
+  app queda sin LaTeX. Lo que se publica sale del workflow *Desktop installers*, que se corre a mano: arma los paquetes
+  de Linux en los runners de GitHub (con `systems` en `all`, también los instaladores de Windows y macOS) y los deja en un
+  borrador de release de la versión de `apps/desktop/package.json`, que `src-tauri/Cargo.toml` repite, en lugar de lo que
+  el borrador tenía. Al publicar esa release se crea su tag; su texto
   es `.github/release-notes.md`.
 - **La CLI en npm** (`@bafif/foja`): `scripts/cli-pack.sh` arma el paquete en un contenedor, en `.out/cli/`, y
   `npm publish .out/cli/bafif-foja-<versión>.tgz` lo publica sin compilar nada en el host. La versión es la de

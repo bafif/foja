@@ -66,8 +66,9 @@ The whole editor, step by step, is in the [user guide](docs/guide.md).
 - **Exports:** Word and LaTeX come out as long as the PDF in six of the nine styles. Arco and Rótulo come out in
   Legajo's layout, and Portada in Minimal's, so their length can change. Word is checked by opening it in LibreOffice,
   not yet in Microsoft Word.
-- **Desktop app:** the Linux packages are built and tried; the Windows and macOS installers are built but have not
-  been tried. No version has been published yet.
+- **Desktop app:** the Linux packages are built and tried, and go on the
+  [releases page](https://github.com/bafif/foja/releases). Nobody has tried the Windows and macOS installers yet, so
+  they are not offered: there, install the web app.
 - **Command line:** on npm, as [`@bafif/foja`](https://www.npmjs.com/package/@bafif/foja). Version 0.1.0 came out
   before the editor's latest changes: its Word and LaTeX can still run a few lines longer than the PDF.
 

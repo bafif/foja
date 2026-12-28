@@ -69,8 +69,9 @@ Todo el editor, paso a paso, está en la [guía de uso](docs/guide.es.md).
 - **Exportaciones:** Word y LaTeX salen igual de largos que el PDF en seis de los nueve estilos. Arco y Rótulo salen con
   la disposición de Legajo, y Portada con la de Minimal, así que su largo puede cambiar. Word se comprueba abriéndolo en
   LibreOffice, todavía no en Microsoft Word.
-- **App de escritorio:** los paquetes de Linux se arman y están probados; los instaladores de Windows y macOS se arman,
-  pero todavía no se probaron. Todavía no se publicó ninguna versión.
+- **App de escritorio:** los paquetes de Linux se arman y están probados, y van en la
+  [página de releases](https://github.com/bafif/foja/releases). Los instaladores de Windows y macOS todavía no los
+  probó nadie, así que no se ofrecen: ahí, instalá la web.
 - **Línea de comandos:** en npm, como [`@bafif/foja`](https://www.npmjs.com/package/@bafif/foja). La versión 0.1.0
   salió antes que lo último del editor: su Word y su LaTeX todavía pueden pasarse unas líneas del PDF.
 

@@ -1,12 +1,18 @@
 # Builds the installers of the desktop app (apps/desktop) for the version in apps/desktop/package.json and leaves them
-# on the draft release v<version>: a .deb, an .rpm and an AppImage for Linux, a setup .exe for Windows and a .dmg for
-# macOS (Apple silicon and Intel in one). Manual only (Actions → Desktop installers → Run workflow). It creates the
-# draft on the commit it ran on, or moves an existing draft there and replaces its installers; the release, and with
-# it the tag, is published by hand. A version already published is refused. None of the installers is signed:
-# .github/release-notes.md, the text of the release, says how to open them.
+# on the draft release v<version>: a .deb, an .rpm and an AppImage for Linux and, only when asked for, a setup .exe for
+# Windows and a .dmg for macOS (Apple silicon and Intel in one), which nobody has tried yet. Manual only (Actions →
+# Desktop installers → Run workflow). It creates the draft on the commit it ran on, or moves an existing draft there and
+# takes its old files out; the release, and with it the tag, is published by hand. A version already published is
+# refused. The text of the release is .github/release-notes.md, which speaks of Linux alone.
 name: Desktop installers
 on:
   workflow_dispatch:
+    inputs:
+      systems:
+        description: Which systems to build for
+        type: choice
+        options: [linux, all]
+        default: linux
 permissions:
   contents: read
 concurrency:
@@ -49,6 +55,10 @@ jobs:
               exit 1
             fi
             gh release edit "v$version" --target "$GITHUB_SHA" --notes-file .github/release-notes.md
+            # The files of an earlier run, which can be of other systems or of another name.
+            gh release view "v$version" --json assets --jq '.assets[].name' | while read -r file; do
+              gh release delete-asset "v$version" "$file" --yes
+            done
           else
             gh release create "v$version" --draft --target "$GITHUB_SHA" --title "Foja $version" --notes-file .github/release-notes.md
           fi
@@ -64,17 +74,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          # The oldest Ubuntu GitHub offers: the AppImage runs on systems at least as new as the one it was built on.
-          - os: ubuntu-22.04
-            bundles: deb,rpm,appimage
-            target: ""
-          - os: windows-latest
-            bundles: nsis
-            target: ""
-          - os: macos-latest
-            bundles: app,dmg
-            target: universal-apple-darwin
+        # The oldest Ubuntu GitHub offers: the AppImage runs on systems at least as new as the one it was built on.
+        include: >-
+          ${{ fromJSON(inputs.systems == 'all'
+          && '[{"os":"ubuntu-22.04","bundles":"deb,rpm,appimage"},{"os":"windows-latest","bundles":"nsis"},{"os":"macos-latest","bundles":"app,dmg","target":"universal-apple-darwin"}]'
+          || '[{"os":"ubuntu-22.04","bundles":"deb,rpm,appimage"}]') }}
     runs-on: ${{ matrix.os }}
     defaults:
       run:

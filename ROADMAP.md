@@ -46,8 +46,9 @@ The web app is already online and installs as an app on computers and phones. Ea
 carries has been tried; why each one was picked is in
 [how it is designed](docs/design.md#free-distribution-channels).
 
-1. **The desktop app**, on GitHub Releases, once the installers have been tried. Then AUR, a Flatpak built from source
-   with the Flathub submission, and SignPath Foundation for Windows once the project qualifies.
+1. **The desktop app**, on GitHub Releases: Linux first, Windows and macOS once their installers have been tried.
+   Then AUR, a Flatpak built from source with the Flathub submission, and SignPath Foundation for Windows once the
+   project qualifies.
 2. **Microsoft Store**: the web app packaged as MSIX with PWABuilder, from a free individual account. The manifest
    already has what PWABuilder asks for and recommends.
 3. **Android**: the same Tauri 2 shell built as an APK, on GitHub Releases and, if it qualifies, on F-Droid. On iPhone
