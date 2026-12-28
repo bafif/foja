@@ -8,9 +8,7 @@ someone who arrives for the first time. Then, what takes it to more places. How 
 
 ## First
 
-1. **Always get back to your CV.** Look at an example, a template or another file and find yours as it was, with no need
-   to remember to export it first. And when the browser runs out of room to save, say what is going on and
-   offer a copy.
+1. **Never lose your CV.** When the browser runs out of room to save, say what is going on and offer a copy.
 2. **Share no more than you mean to.** The Typst `.zip` should carry the CV you see and not the rest of the project, and
    the JSON should be shown as what it is: your backup copy.
 3. **Import more.** Typst templates with links and comments inside, copies that open even when a detail is missing, and

@@ -8,9 +8,7 @@ llega por primera vez. Después, lo que la lleva a más lugares. Cómo está hoy
 
 ## Primero
 
-1. **Volver siempre a tu CV.** Mirar un ejemplo, una plantilla u otro archivo y encontrar después el tuyo como estaba,
-   sin tener que acordarse de exportarlo antes. Y si el navegador se queda sin lugar para guardar, decir qué pasa y
-   ofrecer una copia.
+1. **No perder nunca tu CV.** Si el navegador se queda sin lugar para guardar, decir qué pasa y ofrecer una copia.
 2. **Compartir lo justo.** Que el `.zip` de Typst lleve el CV que se ve y no el resto del proyecto, y que el JSON se
    presente como lo que es: tu copia de respaldo.
 3. **Importar más.** Plantillas de Typst con enlaces y comentarios adentro, copias que se abren aunque les falte un dato,

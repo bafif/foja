@@ -25,9 +25,9 @@ Abrí el editor y elegí una de estas opciones:
   se conecta a nada): se agrega a mano.
 
 Tu trabajo se guarda en el navegador a medida que avanzás («Guardado» en el encabezado). **Ctrl+S** guarda en el
-momento. Reemplazar el proyecto (nuevo, ejemplo, importar) guarda el que tenías abierto: **Proyecto ▾ → Recuperar el
-proyecto anterior** lo trae de vuelta. Se guarda solo el último, así que exportá tu proyecto como JSON antes de abrir
-otro, y también cada tanto, para tener una copia fuera del navegador.
+momento. Reemplazar el proyecto (nuevo, ejemplo, importar) guarda el que tenías abierto: **Proyecto ▾ → Proyectos
+anteriores** muestra los últimos diez, con su nombre y su fecha, y abre cualquiera donde lo dejaste. Exportá tu proyecto
+como JSON cada tanto, para tener una copia fuera del navegador.
 
 **Proyecto ▾ → Versiones** guarda la historia del proyecto, si la activás: una instantánea cada vez que se guarda y las
 versiones con nombre que guardes vos (por ejemplo, «Enviado a Acme» al mandar el CV). De cada una ves cómo se veía el

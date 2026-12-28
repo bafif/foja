@@ -39,8 +39,44 @@ export const loadSaved = () => run<Saved | undefined>("readonly", (s) => s.get(K
 export const save = (saved: Saved) => run("readwrite", (s) => s.put(saved, KEY));
 export const clearSaved = () => run("readwrite", (s) => s.delete(KEY));
 
-// The project that a new one, the example or an import replaced: one step back, kept until the
-// next replacement.
+/** A project that another one replaced (a new one, an example, an import, one of these). */
+export interface Previous extends Saved {
+  id: string;
+  /** When it was replaced, ISO 8601. */
+  date: string;
+}
+
+// The last ones, newest first. Earlier Fojas kept a single one here, as a bare `Saved`.
 const PREVIOUS = "previous";
-export const loadPrevious = () => run<Saved | undefined>("readonly", (s) => s.get(PREVIOUS));
-export const savePrevious = (saved: Saved) => run("readwrite", (s) => s.put(saved, PREVIOUS));
+export const KEEP = 10;
+const asList = (value: unknown): Previous[] =>
+  Array.isArray(value) ? value : value ? [{ ...(value as Saved), id: "0", date: "" }] : [];
+
+/** Changes the list in one transaction, so two changes in a row never lose one another's. */
+async function changePrevious(change: (list: Previous[]) => Previous[]): Promise<void> {
+  const db = await open();
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction(STORE, "readwrite");
+      const store = tx.objectStore(STORE);
+      const request = store.get(PREVIOUS);
+      request.onsuccess = () => store.put(change(asList(request.result)), PREVIOUS);
+      tx.oncomplete = () => resolve();
+      tx.onerror = tx.onabort = () => reject(tx.error);
+    });
+  } finally {
+    db.close();
+  }
+}
+
+export const loadPrevious = async () => asList(await run<unknown>("readonly", (s) => s.get(PREVIOUS)));
+export const removePrevious = (id: string) => changePrevious((list) => list.filter((p) => p.id !== id));
+export async function savePrevious(saved: Saved): Promise<void> {
+  const added: Previous = { ...saved, id: crypto.randomUUID(), date: new Date().toISOString() };
+  try {
+    await changePrevious((list) => [added, ...list].slice(0, KEEP));
+  } catch {
+    // Out of room: the one just replaced matters more than the older ones.
+    await changePrevious(() => [added]);
+  }
+}

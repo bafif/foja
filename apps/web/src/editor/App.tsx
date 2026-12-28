@@ -2,7 +2,7 @@
 // selection and the live preview.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { profileName, snapshot } from "@foja/core";
+import { fullName, profileName, snapshot } from "@foja/core";
 import { InstallSteps } from "./InstallSteps";
 import { ExportDialog } from "./ExportDialog";
 import { ContactsForm } from "./forms/Contacts";
@@ -20,7 +20,7 @@ import { t, useLanguage } from "./i18n";
 import { connectPreview, usePreview } from "./preview";
 import { overflowingSections } from "./selection";
 import { EXAMPLE_IDS, emptyProject, exampleProject, newProfile } from "./projects";
-import { loadPrevious, loadSaved, save } from "./storage";
+import { loadPrevious, loadSaved, removePrevious, save, type Previous } from "./storage";
 import { redo, undo, useEditor, type Selection } from "./store";
 import { Button, move, useDismiss } from "./ui";
 import { SortableItem, SortableList } from "./Sortable";
@@ -116,7 +116,7 @@ function useSingleTab(): ["ok" | "elsewhere" | "taken", () => void] {
           return;
         }
         setState("ok");
-        if (steal) void loadSaved().then((saved) => saved && useEditor.getState().load(saved.project, saved.profileId, saved.history));
+        if (steal) void loadSaved().then((saved) => saved && useEditor.getState().load(saved.project, saved.profileId, saved.history, false));
         return new Promise<void>(() => undefined); // held while the tab lives
       })
       .catch(() => setState("taken")); // another tab took over
@@ -280,7 +280,8 @@ function TopBar({ onExport, onReport }: { onExport: () => void; onReport: () => 
   const [confirming, setConfirming] = useState(false);
   const [projectMenu, setProjectMenu] = useState(false);
   const [more, setMore] = useState(false);
-  const [hasPrevious, setHasPrevious] = useState(false);
+  const [previous, setPrevious] = useState<Previous[]>([]);
+  const lang = useLanguage((s) => s.lang);
   const projectBox = useRef<HTMLDivElement>(null);
   const moreBox = useRef<HTMLDivElement>(null);
   useDismiss(projectBox, projectMenu, () => setProjectMenu(false));
@@ -378,7 +379,7 @@ function TopBar({ onExport, onReport }: { onExport: () => void; onReport: () => 
           <Button
             expanded={projectMenu}
             onClick={() => {
-              if (!projectMenu) void loadPrevious().then((p) => setHasPrevious(!!p)).catch(() => undefined);
+              if (!projectMenu) void loadPrevious().then(setPrevious).catch(() => undefined);
               setProjectMenu(!projectMenu);
             }}
           >
@@ -397,17 +398,28 @@ function TopBar({ onExport, onReport }: { onExport: () => void; onReport: () => 
                   {t.examples[id].name}
                 </Button>
               ))}
-              {hasPrevious && (
-                <Button
-                  variant="ghost"
-                  onClick={async () => {
-                    const previous = await loadPrevious();
-                    if (previous) load(previous.project, previous.profileId, previous.history);
-                    setProjectMenu(false);
-                  }}
-                >
-                  {t.restorePrevious}
-                </Button>
+              {previous.length > 0 && (
+                <div role="group" aria-label={t.previousProjects} className="flex flex-col border-y border-line py-1">
+                  <h3 className="px-2 text-xs font-semibold text-muted">{t.previousProjects}</h3>
+                  <div className="flex max-h-48 flex-col overflow-y-auto">
+                    {previous.map((p) => (
+                      <Button
+                        key={p.id}
+                        variant="ghost"
+                        onClick={() => {
+                          load(p.project, p.profileId, p.history);
+                          void removePrevious(p.id).catch(() => undefined);
+                          setProjectMenu(false);
+                        }}
+                      >
+                        <span className="block break-words">{fullName(p.project) || t.untitledProject}</span>
+                        <span className="block text-xs text-muted">
+                          {[t.profileCount(Object.keys(p.project.profiles).length), p.date && new Date(p.date).toLocaleString(lang, { dateStyle: "medium", timeStyle: "short" })].filter(Boolean).join(" · ")}
+                        </span>
+                      </Button>
+                    ))}
+                  </div>
+                </div>
               )}
               <Button variant="ghost" onClick={() => (useEditor.getState().select({ kind: "versions" }), setProjectMenu(false), setMore(false))}>
                 {t.versions.title}

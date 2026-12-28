@@ -24,9 +24,9 @@ Open the editor and pick one of:
   become skill groups. A photo on the web is not downloaded (Foja connects to nothing): add it by hand.
 
 Your work is saved in the browser as you go ("Saved" in the header). **Ctrl+S** saves at once.
-Replacing the project (new, example, import) keeps the one you had open: **Project ▾ → Restore the
-previous project** brings it back. Only the last one is kept, so export your project as JSON before
-opening another, and now and then too, to have a copy outside the browser.
+Replacing the project (new, example, import) keeps the one you had open: **Project ▾ → Previous projects** lists the
+last ten, with their name and date, and opens any of them where you left it. Export your project as JSON now and then,
+to have a copy outside the browser.
 
 **Project ▾ → Versions** keeps the history of the project, if you turn it on: a snapshot every time it is saved and the
 named versions you save yourself (for instance, "Sent to Acme" when you send the CV). For each one you see how the

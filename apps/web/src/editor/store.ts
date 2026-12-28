@@ -3,6 +3,7 @@
 
 import { create } from "zustand";
 import { migrate, validate, type History, type Problem, type Project } from "@foja/core";
+import { untouched } from "./projects";
 import { savePrevious } from "./storage";
 
 export type Selection =
@@ -31,8 +32,9 @@ export interface EditorState {
   pane: "nav" | "edit" | "preview";
   setPane(pane: EditorState["pane"]): void;
   /** Replaces the project (new, example, import, restore) and forgets the undo history. The
-   * versions come in `history` or in the project's own `history`. */
-  load(project: Project, profileId?: string, history?: History): void;
+   * versions come in `history` or in the project's own `history`. The one it replaces goes to the list of
+   * previous projects, unless `keep` is false (this tab's old copy, when it takes over from another). */
+  load(project: Project, profileId?: string, history?: History, keep?: boolean): void;
   /** Changes the project: `fn` edits a copy. */
   update(fn: (draft: Project) => void): void;
   /** Puts `project` in place of the current one as an undo step of its own (restoring a version). */
@@ -75,12 +77,12 @@ export const useEditor = create<EditorState>()((set, get) => ({
   setPane(pane) {
     set({ pane });
   },
-  load(loaded, profileId, history) {
+  load(loaded, profileId, history, keep = true) {
     // A project saved or exported by an older Foja comes up to the current format.
     const { history: own, ...project } = migrate(loaded) as Project;
-    // Keep what this replaces, so a misclick on "new project" can be undone from the menu.
+    // Keep what this replaces: the menu brings it back.
     const replaced = get().project;
-    if (replaced && replaced !== loaded) void savePrevious({ project: replaced, profileId: get().profileId, history: get().history }).catch(() => undefined);
+    if (keep && replaced && replaced !== loaded && (get().history || !untouched(replaced))) void savePrevious({ project: replaced, profileId: get().profileId, history: get().history }).catch(() => undefined);
     const id = profileId && project.profiles[profileId] ? profileId : Object.keys(project.profiles)[0];
     set({ project, profileId: id, history: history ?? own, problems: validate(project), selection: { kind: "profile" } });
     past = [];

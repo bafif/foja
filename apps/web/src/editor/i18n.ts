@@ -45,7 +45,9 @@ export const es = {
     other: "Si no aparece, abrí Foja en Safari y hacelo desde ahí.",
   },
   iosKeep: "En iPhone y iPad conviene instalarla como app: así tu CV no se borra si pasás una semana sin abrirla.",
-  restorePrevious: "Recuperar el proyecto anterior",
+  previousProjects: "Proyectos anteriores",
+  untitledProject: "Sin nombre",
+  profileCount: (n: number) => (n === 1 ? "1 perfil" : `${n} perfiles`),
   report: {
     title: "Contanos un problema",
     intro: "Algo no anduvo, o le falta algo a Foja: avisá por donde te quede más cómodo. Tu CV no se manda por ninguno de los dos.",
@@ -461,7 +463,9 @@ export const en: Strings = {
     other: "If it is not there, open Foja in Safari and do it from there.",
   },
   iosKeep: "On iPhone and iPad it is worth installing it as an app: that way your CV is not deleted if you leave it unopened for a week.",
-  restorePrevious: "Restore the previous project",
+  previousProjects: "Previous projects",
+  untitledProject: "No name",
+  profileCount: (n: number) => (n === 1 ? "1 profile" : `${n} profiles`),
   report: {
     title: "Tell us about a problem",
     intro: "Something did not work, or Foja is missing something: tell us whichever way suits you. Neither one sends your CV.",

@@ -61,6 +61,12 @@ export function newProfile(project: Project): [string, Profile] {
   ];
 }
 
+/** Whether the project is an example or an empty one that nobody touched: nothing to keep when another replaces it. */
+export function untouched(project: Project): boolean {
+  const same = JSON.stringify(project);
+  return [exampleEs, exampleEn, ...Object.values(EXAMPLES).flat(), emptyProject()].some((p) => JSON.stringify(p) === same);
+}
+
 /** Parses an imported file, a Foja project or a JSON Resume; throws with the problems when it is neither. */
 export function parseProject(text: string): Project {
   const parsed = JSON.parse(text);

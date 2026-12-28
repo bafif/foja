@@ -28,15 +28,28 @@ test("names are typed with spaces", async ({ page }) => {
   await expect(given).toHaveValue("Ana María");
 });
 
-test("a project replaced by a new one can be restored", async ({ page }) => {
+test("the projects that others replaced can be restored, and looking at examples loses none", async ({ page }) => {
   await startFictional(page);
   await page.getByLabel("Subtítulo").fill("Mi subtítulo único");
   await page.getByRole("button", { name: "Proyecto ▾" }).click();
   await page.getByRole("button", { name: "Nuevo proyecto" }).click();
   await expect(page.getByLabel("Subtítulo")).toHaveValue("Puesto que buscás");
+  // Two examples in a row: neither takes the project's place, and untouched they are not listed.
+  for (const name of ["Camila Ríos, estudiante", "Tomás Benítez, primer empleo"]) {
+    await page.getByRole("button", { name: "Proyecto ▾" }).click();
+    await page.getByRole("button", { name }).click();
+    await expect(page.getByRole("button", { name })).toBeHidden();
+  }
+  await page.getByLabel("Subtítulo").fill("Otro");
   await page.getByRole("button", { name: "Proyecto ▾" }).click();
-  await page.getByRole("button", { name: "Recuperar el proyecto anterior" }).click();
+  const previous = page.getByRole("group", { name: "Proyectos anteriores" });
+  await expect(previous.getByRole("button")).toHaveCount(1);
+  await previous.getByRole("button", { name: /Inés Ejemplo/ }).click();
   await expect(page.getByLabel("Subtítulo")).toHaveValue("Mi subtítulo único");
+  // It is open again, so it left the list; the example that was edited came in.
+  await page.getByRole("button", { name: "Proyecto ▾" }).click();
+  await expect(previous.getByRole("button")).toHaveCount(1);
+  await expect(previous.getByRole("button", { name: /Tomás Benítez/ })).toBeVisible();
 });
 
 test("menus close with Escape", async ({ page }) => {
