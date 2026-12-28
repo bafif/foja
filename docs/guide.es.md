@@ -34,7 +34,8 @@ versiones con nombre que guardes vos (por ejemplo, «Enviado a Acme» al mandar 
 perfil y qué cambió desde entonces, campo por campo, y podés restaurarla: Ctrl+Z lo deshace, y lo que había queda
 guardado como versión. Las instantáneas automáticas se ralean con el tiempo: de la última hora queda una cada 10
 minutos; del último día, una por hora; del último mes, una por día, y de antes, una por mes. Las versiones con nombre
-quedan hasta que las borrás. Viajan con el proyecto, también en su JSON.
+quedan hasta que las borrás. Quedan con el proyecto; cuando exportás tus datos, una casilla las
+suma al JSON.
 
 ## Perfiles y el banco de entradas
 
@@ -147,9 +148,8 @@ entra. Lo que manda el largo va sin marca; una casilla que cambiás es una excep
 si la volvés a cambiar vuelve a la regla. El perfil puede tener además un **resumen corto**, que se usa con el largo
 Corto (o siempre, o nunca, según **Resumen que usa**).
 
-Cada perfil guarda su largo, sus excepciones y su resumen corto, y **Duplicar** los copia. LaTeX, Word, Markdown y JSON
-Resume llevan las mismas entradas que el PDF. El `.zip` de Typst y el JSON llevan el proyecto entero, con todos los
-perfiles. El ejemplo trae tres, cada uno con su estilo y su largo: programador (Legajo, Normal), docente de matemática,
+Cada perfil guarda su largo, sus excepciones y su resumen corto, y **Duplicar** los copia. Todas las exportaciones
+del CV llevan las mismas entradas que el PDF. El ejemplo trae tres, cada uno con su estilo y su largo: programador (Legajo, Normal), docente de matemática,
 física y electrónica (Claustro, Corto) y técnico electrónico (Banda, Completo).
 
 **Ajustar a una página** compila el perfil y, mientras ocupe más de una página, lo achica de a un paso y en un orden
@@ -166,19 +166,26 @@ cualquier parte de la vista previa para editarla.
 
 ## Exportar
 
-**Exportar** (Ctrl+E) ofrece:
+**Exportar** (Ctrl+E) tiene cuatro partes, cada una con su botón:
+
+- **Este CV**: un solo archivo, en el formato que elijas, para mandar.
+- **Este perfil completo**: un `.zip` con el CV en todos los formatos y un JSON solo de ese perfil, que se abre en Foja.
+- **Todos tus perfiles**: un `.zip` con una carpeta por perfil, cada una con todos sus formatos, y el JSON de tus datos.
+- **Tus datos**: un JSON con todo lo que cargaste, para volver a importarlo o pasarlo a otro dispositivo. Es tu copia:
+  tiene todos los perfiles y todos los contactos, así que no es para mandar. Con las versiones activadas, una casilla las
+  incluye.
+
+Lo que sale de las dos primeras lleva solo lo que el perfil muestra. Los formatos:
 
 | Formato | Notas |
 | :--- | :--- |
 | PDF | El CV tal como lo ves. |
 | JPG | Una imagen por página, a 72, 150 o 300 dpi. |
 | Word (`.docx`) | Con el aspecto del estilo incluido del perfil, rehecho en Word, que no puede correr Typst. Un estilo propio sale como Legajo; Arco y Rótulo, con la disposición de Legajo, y Portada, con la de Minimal, cada uno con su color. Claustro, Recto y Llano van solo con párrafos, sin tablas, y las fechas en una tabulación en el margen derecho. Lleva adentro las fuentes de Typst, XCharter o Noto Sans. Tiene los espacios del PDF y corta cada línea donde la corta el PDF, así que es igual de largo, salvo en Arco, Rótulo, Portada y un estilo propio, que cambian de disposición. |
-| Typst (`.zip`) | El estilo, el proyecto y las fuentes: compila con `typst compile` y se abre en typst.app. Es la única exportación que conserva tal cual un estilo propio. |
+| Typst (`.zip`) | El estilo, lo que el CV muestra y las fuentes: compila con `typst compile` y se abre en typst.app. Es la única exportación que conserva tal cual un estilo propio. |
 | LaTeX (`.zip`) | Con el aspecto del estilo incluido del perfil; un estilo propio sale como Legajo, y Arco, Rótulo y Portada, como en Word. Tiene los espacios y las líneas del PDF, así que es igual de largo, con las mismas excepciones que Word. Con LaTeX elegido, **Abrir en Overleaf** lo abre en overleaf.com para editarlo y compilarlo ahí (necesitás una cuenta de Overleaf; en la app de escritorio no está). |
 | Markdown | Un CV en texto plano para un README o un formulario que acepta texto. |
-| JSON | El archivo del proyecto, para volver a importarlo o pasarlo a otro dispositivo. |
-| JSON Resume | El perfil en [JSON Resume](https://jsonresume.org), para otras herramientas y sus temas. Sus secciones son fijas: cada sección del perfil va a la que dice su nombre (experiencia, formación, proyectos, premios, idiomas…), y una de entradas que no coincide con ninguna, a la experiencia. Lo que no tiene lugar ahí, como una sección de fortalezas, Foja lo nombra al exportar; sigue en el JSON del proyecto. |
-| Todos los formatos | Todos juntos en un `.zip`. |
+| JSON Resume | El perfil en [JSON Resume](https://jsonresume.org), para otras herramientas y sus temas. Sus secciones son fijas: cada sección del perfil va a la que dice su nombre (experiencia, formación, proyectos, premios, idiomas…), y una de entradas que no coincide con ninguna, a la experiencia. Lo que no tiene lugar ahí, como una sección de fortalezas, Foja lo nombra al exportar; sigue en tus datos. |
 
 Nombres en alfabetos no latinos: las fuentes incluidas cubren solo alfabetos latinos, así que por ahora los demás
 alfabetos se ven como glifos faltantes.
@@ -199,7 +206,7 @@ abajo el resto: crear, duplicar o borrar un perfil, el proyecto, el idioma, la a
   salvo que esté en la pantalla de inicio. La app de la pantalla de inicio tiene su propio almacenamiento, separado del
   del navegador: para llevarte un proyecto que empezaste en el navegador, exportalo como JSON e importalo en la app.
   Exportar el JSON cada tanto te deja una copia en cualquier caso.
-- **Las exportaciones van a la hoja de compartir:** **Exportar → Preparar el archivo → Compartir o guardar…** ofrece
+- **Las exportaciones van a la hoja de compartir:** **Exportar → Preparar el CV → Compartir o guardar…** ofrece
   Guardar en Archivos y apps de correo y mensajería. Lo que el sistema no puede compartir (en Android, los archivos de
   Word y los `.zip`) se descarga como siempre.
 

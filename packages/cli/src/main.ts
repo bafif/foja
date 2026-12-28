@@ -51,7 +51,7 @@ async function build(args: string[]) {
   for (const id of profiles) if (!(id in project.profiles)) fail(m.noProfile(id));
 
   const { Typst, templateFiles, wordFonts } = await import("./typst.ts");
-  const { bundleExports, exportFiles, exportStem, latexStyleOf } = await import("@foja/core/export");
+  const { bundleExports, exportFiles, exportStem, latexStyleOf, profileFiles } = await import("@foja/core/export");
   const typst = new Typst(project);
   const shared = { template: templateFiles(), wordFonts: wordFonts() };
   mkdirSync(values.out, { recursive: true });
@@ -77,7 +77,7 @@ async function build(args: string[]) {
       else if (format === "svg") write(`${stem}.svg`, typst.svg(doc!), pages);
       else if (format === "all") {
         const files = doc ? [{ name: `${stem}.pdf`, mime: "application/pdf", data: new Uint8Array(typst.pdf(doc)) }] : [];
-        for (const f of latex ? (["tex", "md", "json", "jsonresume", "docx"] as const) : (["typ", "tex", "md", "json", "jsonresume", "docx"] as const)) files.push(...(await exportFiles(project, id, f, inputs)));
+        files.push(...(await profileFiles(project, id, inputs)));
         const bundle = bundleExports(project, id, files);
         write(bundle.name, bundle.data, ` (${files.map((f) => (f.name.startsWith(stem) ? f.name.slice(stem.length) : f.name)).join(", ")})`);
       } else

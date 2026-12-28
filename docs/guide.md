@@ -33,7 +33,7 @@ named versions you save yourself (for instance, "Sent to Acme" when you send the
 profile looked and what changed since, field by field, and you can restore it: Ctrl+Z undoes that, and what was there
 is kept as a version. Automatic snapshots thin out over time: from the last hour, one every 10 minutes stays; from the
 last day, one an hour; from the last month, one a day; and from before that, one a month. Named versions stay until
-you delete them. They travel with the project, in its JSON too.
+you delete them. They stay with the project; when you export your data, a checkbox puts them in the JSON too.
 
 ## Profiles and the entry bank
 
@@ -155,8 +155,7 @@ profile, marked as such, and clicking it back returns it to the rule. The profil
 **short summary**, used with the Short length (or always, or never, as **Summary used** says).
 
 Each profile keeps its own length, exceptions and short summary, and **Duplicate** copies them.
-LaTeX, Word, Markdown and JSON Resume carry the same entries as the PDF. The Typst `.zip` and the JSON
-carry the whole project, with every profile. The example comes with three, each with its own style and
+Every export of the CV carries the same entries as the PDF. The example comes with three, each with its own style and
 length: programmer (Legajo, Normal), mathematics, physics and electronics teacher (Claustro, Short) and
 electronics technician (Banda, Full).
 
@@ -174,19 +173,25 @@ navigation. Click any part of the preview to edit it.
 
 ## Exporting
 
-**Export** (Ctrl+E) offers:
+**Export** (Ctrl+E) has four parts, each with its own button:
+
+- **This CV**: one file, in the format you pick, to send.
+- **This whole profile**: a `.zip` with the CV in every format and a JSON of that profile alone, which opens in Foja.
+- **All your profiles**: a `.zip` with a folder for each profile, with all its formats, and the JSON of your data.
+- **Your data**: a JSON with everything you entered, to import it again or move it to another device. It is your copy:
+  it has every profile and every contact, so it is not for sending. With versions on, a checkbox includes them.
+
+What the first two make has only what the profile shows. The formats:
 
 | Format | Notes |
 | :--- | :--- |
 | PDF | The CV as you see it. |
 | JPG | One image per page, at 72, 150 or 300 dpi. |
 | Word (`.docx`) | In the look of the profile's built-in style, redone in Word, which cannot run Typst. A style of your own comes out as Legajo; Arco and Rótulo, in the layout of Legajo, and Portada, in that of Minimal, each with its colour. Claustro, Recto and Llano are paragraphs only, without tables, the dates on a tab stop at the right margin. It carries Typst's fonts inside, XCharter or Noto Sans. It has the PDF's spacing and breaks each line where the PDF does, so it is as long, except in Arco, Rótulo, Portada and a style of your own, whose layout changes. |
-| Typst (`.zip`) | The style, the project and the fonts: compiles with `typst compile` and opens in typst.app. The only export that keeps a style of your own as it is. |
+| Typst (`.zip`) | The style, what the CV shows and the fonts: compiles with `typst compile` and opens in typst.app. The only export that keeps a style of your own as it is. |
 | LaTeX (`.zip`) | In the look of the profile's built-in style; a style of your own comes out as Legajo, and Arco, Rótulo and Portada as in Word. It has the PDF's spacing and lines, so it is as long, with Word's same exceptions. With LaTeX chosen, **Open in Overleaf** opens it in overleaf.com to edit and compile it there (you need an Overleaf account; the desktop app does not have it). |
 | Markdown | A plain CV for a README or a form that takes text. |
-| JSON | The project file, to import it again or move it to another device. |
-| JSON Resume | The profile in [JSON Resume](https://jsonresume.org), for other tools and their themes. Its sections are fixed: each section of the profile goes to the one its name says (experience, education, projects, awards, languages…), and a section of entries that matches none goes to work. What has no place there, like a section of strengths, Foja names when exporting; it stays in the project's JSON. |
-| All formats | Every one of them in a `.zip`. |
+| JSON Resume | The profile in [JSON Resume](https://jsonresume.org), for other tools and their themes. Its sections are fixed: each section of the profile goes to the one its name says (experience, education, projects, awards, languages…), and a section of entries that matches none goes to work. What has no place there, like a section of strengths, Foja names when exporting; it stays in your data. |
 
 Names in non-Latin scripts: the bundled fonts cover Latin alphabets only, so other scripts show
 as missing glyphs for now.
@@ -209,7 +214,7 @@ and the command palette.
   Screen keeps its own storage, apart from the browser's: to take a project you started in the
   browser, export it as JSON and import it in the app. Exporting the JSON now and then keeps a
   copy either way.
-- **Exports go to the share sheet:** **Export → Prepare the file → Share or save…** offers Save to
+- **Exports go to the share sheet:** **Export → Prepare the CV → Share or save…** offers Save to
   Files, mail and messaging apps. What the system cannot share (on Android, Word files and
   `.zip`s) downloads as usual.
 

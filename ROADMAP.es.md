@@ -9,13 +9,11 @@ llega por primera vez. Después, lo que la lleva a más lugares. Cómo está hoy
 ## Primero
 
 1. **No perder nunca tu CV.** Si el navegador se queda sin lugar para guardar, decir qué pasa y ofrecer una copia.
-2. **Compartir lo justo.** Que el `.zip` de Typst lleve el CV que se ve y no el resto del proyecto, y que el JSON se
-   presente como lo que es: tu copia de respaldo.
-3. **Importar más.** Plantillas de Typst con enlaces y comentarios adentro, copias que se abren aunque les falte un dato,
+2. **Importar más.** Plantillas de Typst con enlaces y comentarios adentro, copias que se abren aunque les falte un dato,
    y un aviso con lo que no se pudo traer.
-4. **La ayuda, a mano.** Un enlace a la guía desde el editor y desde la portada, y los avisos de los formularios en el
+3. **La ayuda, a mano.** Un enlace a la guía desde el editor y desde la portada, y los avisos de los formularios en el
    idioma de la interfaz.
-5. **Una primera visita más liviana**, y una espera que diga cuánto falta mientras baja el compilador.
+4. **Una primera visita más liviana**, y una espera que diga cuánto falta mientras baja el compilador.
 
 ## Después
 

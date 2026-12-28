@@ -1,26 +1,11 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { pickStyle, resolveProfile, imageSize, toBase64, validate, type Project } from "../src/index.ts";
-import { docxParts } from "./docx-parts.ts";
+import { docxParts, unzip } from "./docx-parts.ts";
 import { ATS_STYLES, STYLE_NAMES, bundleExports, resolveStyled, escapeLatex, exportFiles, overleafProject, inlineLatex, inlineMarkdown, lineSpacing, renderLatex, renderMarkdown, wordLanguage } from "../src/export/index.ts";
 
 const example: Project = JSON.parse(readFileSync(new URL("../../../examples/curriculum.project.json", import.meta.url), "utf8"));
 const decoder = new TextDecoder();
-
-/** Names and contents of a stored-only ZIP (what zip.ts writes). */
-function unzip(data: Uint8Array): Record<string, Uint8Array> {
-  const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
-  const out: Record<string, Uint8Array> = {};
-  let at = 0;
-  while (view.getUint32(at, true) === 0x04034b50) {
-    const size = view.getUint32(at + 18, true);
-    const nameLength = view.getUint16(at + 26, true);
-    const name = decoder.decode(data.subarray(at + 30, at + 30 + nameLength));
-    out[name] = data.subarray(at + 30 + nameLength, at + 30 + nameLength + size);
-    at += 30 + nameLength + size;
-  }
-  return out;
-}
 
 /** word/document.xml of a .docx. */
 const documentXml = async (data: Uint8Array) => (await docxParts(data))["word/document.xml"] ?? "";

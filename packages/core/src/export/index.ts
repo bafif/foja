@@ -4,6 +4,7 @@
 import { toJsonResume } from "../jsonresume.ts";
 import { fileStem } from "../project.ts";
 import { resolveProfile } from "../resolve.ts";
+import { onlyProfile } from "../share.ts";
 import type { Project } from "../types.ts";
 import { typstBundle, type TemplateFiles } from "../bundle.ts";
 import { zip } from "../zip.ts";
@@ -82,6 +83,31 @@ export async function exportFiles(
       return [{ name: `${stem}.docx`, mime: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", data: await renderDocx(cv, style, wordFonts, measured && new Lines(measured)) }];
     }
   }
+}
+
+/** The profile alone as a project file (share.ts): it opens in Foja, with nothing the CV does not show. */
+export function profileFile(project: Project, profileId: string): ExportedFile {
+  return { name: `${exportStem(project, profileId)}.foja.json`, mime: "application/json", data: encoder.encode(projectJson(onlyProfile(project, profileId))) };
+}
+
+/** Every file of a profile but its PDF and its pictures, which the caller compiles. A LaTeX template has no Typst. */
+export async function profileFiles(project: Project, profileId: string, inputs: ExportInputs): Promise<ExportedFile[]> {
+  const files: ExportedFile[] = [];
+  for (const format of ["docx", "typ", "tex", "md", "jsonresume"] as const) {
+    if (format === "typ" && latexStyleOf(project, profileId)) continue;
+    files.push(...(await exportFiles(project, profileId, format, inputs)));
+  }
+  return [...files, profileFile(project, profileId)];
+}
+
+/** Every profile in one `.zip`: a folder for each, by its id, and the whole project beside them. */
+export function bundleProfiles(project: Project, profiles: Record<string, ExportedFile[]>): ExportedFile {
+  const files = Object.entries(profiles).flatMap(([id, list]) => list.map((f) => [`${id}/${f.name}`, f.data] as const));
+  return {
+    name: `${fileStem(project)}.zip`,
+    mime: "application/zip",
+    data: zip({ ...Object.fromEntries(files), [`${fileStem(project)}.foja.json`]: encoder.encode(projectJson(project)) }),
+  };
 }
 
 /** Several exports in one `.zip`, each file at the top level. */

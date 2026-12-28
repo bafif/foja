@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import type { Page } from "@playwright/test";
 import { expect, startFictional, test } from "./fixtures";
 
@@ -33,6 +34,14 @@ test("versions: off until turned on; a named version is compared, previewed and 
   await expect(page.getByLabel("Subtítulo")).not.toHaveValue("Otro subtítulo");
   await page.getByRole("button", { name: "Deshacer" }).click();
   await expect(page.getByLabel("Subtítulo")).toHaveValue("Otro subtítulo");
+
+  // Out of the exported data unless they are asked for.
+  for (const included of [false, true]) {
+    await page.getByRole("button", { name: "Exportar", exact: true }).click();
+    if (included) await page.getByLabel("Incluir las versiones guardadas").check();
+    const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Descargar tus datos (JSON)" }).click()]);
+    expect("history" in JSON.parse(readFileSync((await download.path())!, "utf8"))).toBe(included);
+  }
 
   // Saved with the project.
   await expect(page.getByTestId("save-state")).toHaveText("Guardado");

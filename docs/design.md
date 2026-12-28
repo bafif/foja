@@ -178,7 +178,7 @@ None is signed, to keep the project at zero cost; the release notes and the user
 
 ### Versions inside the project
 
-Versions travel in the project (`history`), not in separate storage: the exported JSON carries them and a copy of the
+Versions travel in the project (`history`), not in separate storage: the JSON of your data can carry them, if you ask for it, and a copy of the
 project is a copy of its history too. Each version keeps the whole project, not the difference from the one before,
 so it is read and restored without rebuilding anything; thinning leaves about 80 after a year of daily use, and
 pictures are stored once per content. They stay out of undo, so Ctrl+Z never deletes a version.

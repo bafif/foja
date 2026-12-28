@@ -37,7 +37,8 @@ phone number and a placeholder photo in it, to share it. `foja --help` lists eve
 version.
 
 Formats: `pdf`, `svg`, `typ` (a `.zip` that compiles with plain `typst compile`), `tex` (LaTeX), `md`, `json`,
-`jsonresume` (the profile in JSON Resume; it says what has no place there), `docx` (Word), `all`. Needs Node 24 or
+`jsonresume` (the profile in JSON Resume; it says what has no place there), `docx` (Word), `all`.
+`typ` and the `.foja.json` inside `all` carry only what the profile shows; `json` is the whole project. Needs Node 24 or
 later. Messages and `--help` come in Spanish when the system's language is Spanish and in English otherwise; `--lang es`
 or `--lang en` picks one.
 

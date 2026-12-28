@@ -30,8 +30,8 @@ el indicador que dice que el CV entra en una página."></p>
 - **Traé la plantilla que te guste.** Una plantilla de CV en Typst o en LaTeX se lee con reglas fijas, sin IA: su
   contenido de ejemplo pasa a ser un perfil y su aspecto un estilo, después de un formulario donde revisás qué
   argumento es cada campo.
-- **Exportá a lo que te pidan.** PDF, JPG, Word, Typst, LaTeX, Markdown, JSON y JSON Resume, todos del mismo
-  perfil. El de Typst y el JSON llevan además el resto de tu proyecto. JSON Resume también se importa.
+- **Exportá a lo que te pidan.** PDF, JPG, Word, Typst, LaTeX, Markdown y JSON Resume, todos del mismo perfil y
+  solo con lo que muestra; o todos los perfiles y tus datos de una vez. JSON Resume también se importa.
 - **Tu CV queda con vos.** Typst compila en tu navegador, el proyecto vive ahí y en los archivos que exportás, y el
   sitio no se conecta a nada más que a sí mismo. Funciona sin conexión, se instala como app y está en español y en
   inglés.
@@ -57,7 +57,7 @@ También hay una [línea de comandos](packages/cli/README.es.md) en npm, `npm in
    proyectos.
 3. **Armá un perfil por tipo de trabajo**: su texto, sus secciones, su estilo y su largo, hasta que el indicador diga
    que entra en una página.
-4. **Exportá** (Ctrl+E) al formato que te pidan, y cada tanto exportá el proyecto como JSON para tener una copia fuera
+4. **Exportá** (Ctrl+E) al formato que te pidan, y cada tanto exportá tus datos como JSON para tener una copia fuera
    del navegador.
 
 Todo el editor, paso a paso, está en la [guía de uso](docs/guide.es.md).

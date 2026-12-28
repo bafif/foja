@@ -72,12 +72,13 @@ same checks; it exists for scripts the user runs, and the page loads none from o
 
 ## What you export
 
-- **PDF, JPG, Word, LaTeX, Markdown and JSON Resume** carry the profile you chose, with the
-  contacts that profile shows.
-- **The Typst `.zip` and the JSON** carry the whole project: every profile, every contact, the photo
-  and, if you turned them on, the earlier versions. **All formats** includes both.
+- **This CV**, in any format, and **This whole profile** carry what that profile shows and nothing else: its
+  contacts, its entries and its photo. The Typst `.zip` and the profile's JSON leave out the rest of the bank,
+  the other profiles and the versions (tested).
+- **All your profiles** and **Your data** carry everything you entered: every profile, every contact and the
+  photo. The versions go in only if you tick the checkbox in Your data.
 
-To send your CV to someone, use one of the first. The JSON is your copy, to open again.
+To send your CV to someone, use one of the first. The JSON of your data is your copy, to open again.
 
 ## Reporting
 

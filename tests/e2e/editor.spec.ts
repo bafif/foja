@@ -1,4 +1,6 @@
 import { readFileSync } from "node:fs";
+import type { Page } from "@playwright/test";
+import { unzip } from "../../packages/core/test/docx-parts.ts";
 import { expect, fictional, previewMarkup, startExample, startFictional, test } from "./fixtures";
 
 test("the example is my CV, with its three profiles, each on one page", async ({ page, errors }) => {
@@ -66,7 +68,6 @@ test("layout options reach the preview", async ({ page }) => {
 for (const [label, ext, magic] of [
   ["PDF", ".pdf", "%PDF-"],
   ["Word (.docx)", ".docx", "PK"],
-  ["Todos los formatos (.zip)", ".zip", "PK"],
   ["Markdown", ".md", "# Inés Ejemplo"],
   ["JPG (una imagen por página)", ".jpg", "\xff\xd8"],
 ] as const) {
@@ -74,7 +75,7 @@ for (const [label, ext, magic] of [
     await startFictional(page);
     await page.getByRole("button", { name: "Exportar" }).click();
     await page.getByLabel(label).check();
-    const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Descargar" }).click()]);
+    const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Descargar el CV" }).click()]);
     expect(download.suggestedFilename()).toBe(`ines-ejemplo-desarrolladora${ext}`);
     const data = readFileSync((await download.path())!);
     const expected = Buffer.from(magic, ext === ".md" ? "utf8" : "latin1");
@@ -97,6 +98,38 @@ test("a home address stays out of the profiles until it is ticked", async ({ pag
   await expect.poll(() => previewMarkup(page)).not.toBe(without);
 });
 
+/** The name and contents of what a button of the export dialog downloads. */
+async function exported(page: Page, button: string) {
+  const dialog = page.getByRole("dialog");
+  if (!(await dialog.isVisible())) await page.getByRole("button", { name: "Exportar", exact: true }).click();
+  const [download] = await Promise.all([page.waitForEvent("download"), dialog.getByRole("button", { name: button }).click()]);
+  return { name: download.suggestedFilename(), data: readFileSync((await download.path())!) };
+}
+
+test("a profile, every profile and the data are exported each with its own button", async ({ page, errors }) => {
+  await startFictional(page);
+  const profile = await exported(page, "Descargar el perfil (.zip)");
+  expect(profile.name).toBe("ines-ejemplo-desarrolladora.zip");
+  const inProfile = Object.keys(unzip(profile.data));
+  for (const end of [".pdf", ".jpg", ".docx", "-typst.zip", "-latex.zip", ".md", ".resume.json", ".foja.json"]) expect(inProfile).toContain(`ines-ejemplo-desarrolladora${end}`);
+  expect(Object.keys(JSON.parse(Buffer.from(unzip(profile.data)["ines-ejemplo-desarrolladora.foja.json"]).toString()).profiles)).toEqual(["desarrolladora"]);
+
+  const all = await exported(page, "Descargar todos los perfiles (.zip)");
+  expect(all.name).toBe("ines-ejemplo.zip");
+  const inAll = unzip(all.data);
+  for (const id of Object.keys(fictional.profiles)) expect(Object.keys(inAll)).toContain(`${id}/ines-ejemplo-${id}.pdf`);
+  const whole = JSON.parse(Buffer.from(inAll["ines-ejemplo.foja.json"]).toString());
+  expect(Object.keys(whole.profiles)).toEqual(Object.keys(fictional.profiles));
+
+  // Without versions there is nothing to include.
+  await page.getByRole("button", { name: "Exportar", exact: true }).click();
+  await expect(page.getByLabel("Incluir las versiones guardadas")).toHaveCount(0);
+  const data = await exported(page, "Descargar tus datos (JSON)");
+  expect(data.name).toBe("ines-ejemplo.foja.json");
+  expect(JSON.parse(data.data.toString())).toEqual(whole);
+  expect(errors).toEqual([]);
+});
+
 test("a JSON Resume comes in through the same button as a project", async ({ page, errors }) => {
   await page.goto("/editor");
   const resume = readFileSync("packages/core/test/fixtures/resume.json");
@@ -112,7 +145,7 @@ test("export as JSON Resume, saying what it has no place for", async ({ page, er
   await startFictional(page);
   await page.getByRole("button", { name: "Exportar" }).click();
   await page.getByLabel(/^JSON Resume/).check();
-  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Descargar" }).click()]);
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Descargar el CV" }).click()]);
   expect(download.suggestedFilename()).toBe("ines-ejemplo-desarrolladora.resume.json");
   expect(JSON.parse(readFileSync((await download.path())!, "utf8")).basics.name).toBe("Inés Ejemplo");
   await expect(page.getByTestId("export-left")).toContainText("Fortalezas");

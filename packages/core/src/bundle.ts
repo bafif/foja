@@ -1,8 +1,9 @@
-// The Typst export: the profile's style as cv.typ, the library, every built-in style, the user's
-// styles, the project, its assets and the fonts, in a `.zip` that compiles with a plain
+// The Typst export: the profile's style as cv.typ, the library, every built-in style, the profile
+// alone as a project (share.ts), its photo and the fonts, in a `.zip` that compiles with a plain
 // `typst compile` and opens in typst.app.
 
 import { customStylePath, styleOf } from "./templates.ts";
+import { onlyProfile } from "./share.ts";
 import type { Project } from "./types.ts";
 import type { ZipInput } from "./zip.ts";
 import { fromBase64 } from "./typst.ts";
@@ -16,7 +17,8 @@ export interface TemplateFiles {
   fonts: Record<string, Uint8Array | string>;
 }
 
-export function typstBundle(project: Project, profileId: string, template: TemplateFiles): ZipInput {
+export function typstBundle(whole: Project, profileId: string, template: TemplateFiles): ZipInput {
+  const project = onlyProfile(whole, profileId);
   const { assets, ...rest } = project;
   const style = styleOf(project, profileId);
   const files: ZipInput = {
@@ -29,11 +31,11 @@ export function typstBundle(project: Project, profileId: string, template: Templ
       "",
       "Compile it with Typst:",
       "",
-      `    typst compile --font-path fonts --input profile=${profileId} cv.typ`,
+      `    typst compile --font-path fonts cv.typ`,
       "",
-      "or upload every file to typst.app. cv.typ is the style of this profile; the other styles are",
-      "in styles/ and compile the same way. Edit project.json to change the content; the other",
-      "profiles in it are built by changing the profile input.",
+      "or upload every file to typst.app. cv.typ is the style of this CV; the other styles are in",
+      "styles/ and compile the same way. Edit project.json to change the content: it has what this",
+      "CV shows and nothing else.",
       "",
     ].join("\n"),
   };

@@ -29,8 +29,8 @@ the badge that says the CV fits on one page."></p>
   short CV. “Edit in Typst” copies any of them into a style of your own.
 - **Bring the template you like.** A Typst or LaTeX CV template is read with fixed rules, no AI: its sample content
   becomes a profile and its look a style, after a form where you check which argument is which field.
-- **Export to whatever they ask for.** PDF, JPG, Word, Typst, LaTeX, Markdown, JSON and JSON Resume, all from the
-  same profile. The Typst and JSON files also carry the rest of your project. JSON Resume comes in too.
+- **Export to whatever they ask for.** PDF, JPG, Word, Typst, LaTeX, Markdown and JSON Resume, all from the same
+  profile and with only what it shows; or every profile and your data in one go. JSON Resume comes in too.
 - **Your CV stays with you.** Typst compiles in your browser, the project lives there and in the files you export, and
   the site connects to nothing but itself. It works offline, installs as an app and speaks Spanish and English.
 
@@ -54,7 +54,7 @@ There is also a [command line](packages/cli/README.md) on npm, `npm install -g @
 2. **Write your entries** in “Data”: personal details, contacts, skills and the bank of jobs, studies and projects.
 3. **Make a profile per kind of job**: its text, its sections, its style and its length, until the badge says it fits
    on one page.
-4. **Export** (Ctrl+E) to the format they ask for, and export the project as JSON now and then to keep a copy outside
+4. **Export** (Ctrl+E) to the format they ask for, and export your data as JSON now and then to keep a copy outside
    the browser.
 
 The whole editor, step by step, is in the [user guide](docs/guide.md).

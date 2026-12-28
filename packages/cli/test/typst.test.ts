@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { NodeCompiler } from "@myriaddreamin/typst-ts-node-compiler";
-import { BUILTIN_STYLES, STYLE_SKELETON, markBoxes, overflowLines, partAt, resolveProfile, slug, typstBundle, validate, type Layout, type Project } from "@foja/core";
+import { BUILTIN_STYLES, STYLE_SKELETON, markBoxes, onlyProfile, overflowLines, partAt, resolveProfile, slug, typstBundle, validate, type Layout, type Project } from "@foja/core";
 import { Typst, templateFiles } from "../src/typst.ts";
 import { parseMarkdown } from "../src/convert.ts";
 
@@ -169,9 +169,24 @@ test("the Typst bundle compiles on its own", () => {
   for (const [name, data] of Object.entries(files)) {
     compiler.mapShadow(`/bundle/${name}`, Buffer.from(typeof data === "string" ? new TextEncoder().encode(data) : data));
   }
-  const result = compiler.compile({ mainFilePath: "/bundle/cv.typ", inputs: { profile: "docente" } });
+  const result = compiler.compile({ mainFilePath: "/bundle/cv.typ" });
   expect(result.takeError()).toBeNull();
   expect(result.result?.numOfPages).toBe(1);
+});
+
+test("a profile alone looks the same as in its project", () => {
+  for (const id of Object.keys(fictional.profiles)) for (const length of ["short", "normal", "full"] as const) {
+    const p = structuredClone(fictional);
+    p.profiles[id].layout = { ...p.profiles[id].layout, length };
+    // Every word at its place on its page.
+    const words = (q: Project) => {
+      const typst = new Typst(q);
+      return typst.words(typst.compile(id, true));
+    };
+    const alone = words(onlyProfile(p, id));
+    expect(alone.length).toBeGreaterThan(20);
+    expect(alone, `${id}, ${length}`).toEqual(words(p));
+  }
 });
 
 describe("curriculum converter", () => {

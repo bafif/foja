@@ -37,8 +37,9 @@ un teléfono inventado y una foto de relleno, para compartirlo. `foja --help` li
 versión.
 
 Formatos: `pdf`, `svg`, `typ` (un `.zip` que compila con `typst compile` a secas), `tex` (LaTeX), `md`, `json`,
-`jsonresume` (el perfil en JSON Resume; avisa lo que no tiene lugar ahí), `docx` (Word), `all`. Necesita Node 24 o
-posterior. Los mensajes y `--help` salen en español si el sistema está en español, y en inglés si no; `--lang es` o
+`jsonresume` (el perfil en JSON Resume; avisa lo que no tiene lugar ahí), `docx` (Word), `all`.
+`typ` y el `.foja.json` que va dentro de `all` llevan solo lo que muestra el perfil; `json` es el proyecto entero.
+Necesita Node 24 o posterior. Los mensajes y `--help` salen en español si el sistema está en español, y en inglés si no; `--lang es` o
 `--lang en` elige uno.
 
 El formato del proyecto está descrito en su JSON Schema

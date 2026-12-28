@@ -76,13 +76,13 @@ corre el propio usuario, y la página no carga ninguno de afuera.
 
 ## Lo que exportás
 
-- **PDF, JPG, Word, LaTeX, Markdown y JSON Resume** llevan el perfil que elegiste, con los contactos
-  que ese perfil muestra.
-- **El `.zip` de Typst y el JSON** llevan el proyecto entero: todos los perfiles, todos los
-  contactos, la foto y, si las activaste, las versiones anteriores. **Todos los formatos** los
-  incluye a los dos.
+- **Este CV**, en cualquier formato, y **Este perfil completo** llevan lo que ese perfil muestra y nada
+  más: sus contactos, sus entradas y su foto. El `.zip` de Typst y el JSON del perfil dejan afuera el resto
+  del banco, los demás perfiles y las versiones (probado).
+- **Todos tus perfiles** y **Tus datos** llevan todo lo que cargaste: todos los perfiles, todos los
+  contactos y la foto. Las versiones van solo si marcás la casilla en Tus datos.
 
-Para mandarle tu CV a alguien, usá uno de los primeros. El JSON es tu copia, para volver a abrirla.
+Para mandarle tu CV a alguien, usá una de las primeras. El JSON de tus datos es tu copia, para volver a abrirla.
 
 ## Reportes
 

@@ -96,5 +96,6 @@ test("the Typst bundle carries the project without inline assets", () => {
   expect(Object.keys(files).sort()).toEqual(["README.txt", "assets/photo.svg", "cv.typ", "fonts/X.otf", "labels.json", "lib.typ", "project.json", "styles/legajo.typ"]);
   expect(files["cv.typ"]).toBe("// legajo");
   expect(JSON.parse(files["project.json"] as string).assets).toBeUndefined();
-  expect(files["README.txt"]).toContain("--input profile=programador");
+  expect(files["README.txt"]).toContain("typst compile --font-path fonts cv.typ");
+  expect(Object.keys(JSON.parse(files["project.json"] as string).profiles)).toEqual(["programador"]);
 });

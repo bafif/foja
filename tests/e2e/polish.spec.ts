@@ -220,7 +220,7 @@ test.describe("on a phone", () => {
     await startFictional(page);
     await page.getByRole("button", { name: "Exportar", exact: true }).click();
     await page.getByLabel("PDF").check();
-    await page.getByRole("button", { name: "Preparar el archivo" }).click();
+    await page.getByRole("button", { name: "Preparar el CV" }).click();
     // In the dialog: the reordering's live region is a status too.
     await expect(page.getByRole("dialog").getByRole("status")).toContainText(/Listo: .+\.pdf/);
     await page.getByRole("button", { name: "Compartir o guardar…" }).click();

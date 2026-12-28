@@ -188,7 +188,7 @@ proyecto siga sin costo; las notas de la release y la guía de uso dicen cómo a
 
 ### Versiones dentro del proyecto
 
-Las versiones viajan en el proyecto (`history`), no en un almacenamiento aparte: el JSON exportado las lleva y una
+Las versiones viajan en el proyecto (`history`), no en un almacenamiento aparte: el JSON de tus datos las lleva si se lo pedís y una
 copia del proyecto es también una copia de su historia. Cada versión guarda el proyecto entero, no la diferencia con
 la anterior, porque así se lee y se restaura sin reconstruir nada; el raleo deja unas 80 en un año de uso diario, y
 las fotos se guardan una vez por contenido. Quedan fuera del deshacer, para que Ctrl+Z nunca borre una versión.
