@@ -141,7 +141,7 @@
 /// Everything a style lays out:
 /// - `name`, `given`, `family`, `subtitle`, `summary` (may be ""), `highlight` (`(title, text)` or none);
 /// - `photo` (a path for `image`, or none) and `photo-shape` ("square", "rounded", "circle");
-/// - `contacts`: array of `(kind, label, value, link)` (`link` is none for phone and location);
+/// - `contacts`: array of `(kind, label, value, link)` (`link` is none for phone, location and address);
 /// - `skills`: rows of groups `(title, items)`; a row with several groups goes side by side;
 /// - `sections`: array of `(index, path, id, title, side, compact, blocks)`; `side` is true for
 ///   sections meant for a sidebar; each block is either

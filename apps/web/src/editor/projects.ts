@@ -1,4 +1,4 @@
-import { CONTACT_KINDS, FORMAT, fromJsonResume, isJsonResume, migrate, validate, type Profile, type Project } from "@foja/core";
+import { FORMAT, fromJsonResume, isJsonResume, migrate, newProfileContacts, validate, type Profile, type Project } from "@foja/core";
 import exampleEs from "../../../../examples/example.project.json";
 import exampleEn from "../../../../examples/example.en.project.json";
 import pasantiaEs from "../../../../examples/pasantia.project.json";
@@ -53,7 +53,7 @@ export function newProfile(project: Project): [string, Profile] {
     {
       name: t.newProfile,
       subtitle: t.defaults.subtitle,
-      contacts: CONTACT_KINDS.filter((k) => project.contacts[k]),
+      contacts: newProfileContacts(project.contacts),
       skills: [],
       summary: "",
       sections: [],

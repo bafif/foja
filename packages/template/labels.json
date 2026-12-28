@@ -24,7 +24,8 @@
       "website": "Web",
       "github": "GitHub",
       "linkedin": "LinkedIn",
-      "location": "Ubicación"
+      "location": "Ubicación",
+      "address": "Domicilio"
     }
   },
   "en": {
@@ -52,7 +53,8 @@
       "website": "Website",
       "github": "GitHub",
       "linkedin": "LinkedIn",
-      "location": "Location"
+      "location": "Location",
+      "address": "Address"
     }
   },
   "pt": {
@@ -80,7 +82,8 @@
       "website": "Site",
       "github": "GitHub",
       "linkedin": "LinkedIn",
-      "location": "Localização"
+      "location": "Localização",
+      "address": "Endereço"
     }
   }
 }

@@ -43,6 +43,19 @@ describe("JSON Resume import", () => {
     expect(entry("tinyetl").note).toBe("A tiny ETL library · https://github.com/maraprueba/tinyetl");
   });
 
+  test("a home address stays apart from the city, off in the profile, and comes back out when it is shown", () => {
+    const { project: p, profileId: id } = fromJsonResume(
+      { basics: { name: "A B", email: "a@example.com", location: { address: "Fake Street 123", city: "Springfield", region: "Oregon" } } },
+      { name: "CV", language: "en" },
+    );
+    expect(p.contacts).toMatchObject({ address: "Fake Street 123", location: "Springfield, Oregon" });
+    expect(p.profiles[id].contacts).toEqual(["email", "location"]);
+    expect(validate(p).filter((x) => x.severity === "error")).toEqual([]);
+    expect(toJsonResume(p, id).resume.basics!.location).toEqual({ city: "Springfield", region: "Oregon" });
+    p.profiles[id].contacts.push("address");
+    expect(toJsonResume(p, id).resume.basics!.location).toEqual({ city: "Springfield", region: "Oregon", address: "Fake Street 123" });
+  });
+
   test("a year without its month makes the profile show years", () => {
     expect(profile.layout?.dateFormat).toBe("YYYY");
     const months = fromJsonResume({ work: [{ name: "A", position: "B", startDate: "2020-02" }] }, { name: "CV", language: "en" });

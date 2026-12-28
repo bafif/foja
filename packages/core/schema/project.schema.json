@@ -74,6 +74,10 @@
         },
         "location": {
           "$ref": "#/$defs/text"
+        },
+        "address": {
+          "$ref": "#/$defs/text",
+          "description": "The home address: a new profile leaves it out."
         }
       }
     },
@@ -591,7 +595,8 @@
               "website",
               "github",
               "linkedin",
-              "location"
+              "location",
+              "address"
             ]
           }
         },

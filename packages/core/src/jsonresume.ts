@@ -7,7 +7,7 @@
 import { slug } from "./project.ts";
 import { resolveProfile, type ResolvedEntry } from "./resolve.ts";
 import { freshId } from "./select.ts";
-import { CONTACT_KINDS, FORMAT, type Asset, type Block, type ContactKind, type Entry, type Item, type Profile, type Project, type Section } from "./types.ts";
+import { FORMAT, newProfileContacts, type Asset, type Block, type ContactKind, type Entry, type Item, type Profile, type Project, type Section } from "./types.ts";
 
 interface Dated {
   startDate?: string;
@@ -165,7 +165,8 @@ export function fromJsonResume(resume: JsonResume, options: { name: string; lang
   if (text(basics.phone)) contacts.phone = text(basics.phone);
   if (text(basics.url)) contacts.website = bare(text(basics.url));
   const location = basics.location && typeof basics.location === "object" ? basics.location : {};
-  const where = [location.address, location.city, location.region, location.countryCode].map(text).filter(Boolean).join(", ");
+  if (text(location.address)) contacts.address = text(location.address);
+  const where = [location.city, location.region, location.countryCode].map(text).filter(Boolean).join(", ");
   if (where) contacts.location = where;
   for (const profile of list(basics.profiles)) {
     const network = slug(text(profile.network));
@@ -275,7 +276,7 @@ export function fromJsonResume(resume: JsonResume, options: { name: string; lang
     name: options.name,
     // The subtitle cannot be empty: without a label, the name of the profile.
     subtitle: text(basics.label) || options.name,
-    contacts: CONTACT_KINDS.filter((k) => contacts[k]),
+    contacts: newProfileContacts(contacts),
     skills: rows,
     summary: text(basics.summary),
     sections,
@@ -310,8 +311,9 @@ export function toJsonResume(project: Project, profileId: string): { resume: Jso
     else if (c.kind === "website") basics.url = c.href ?? c.value;
     else if (c.kind === "location") {
       const [city, ...rest] = c.value.split(/\s*,\s*/);
-      basics.location = rest.length ? { city, region: rest.join(", ") } : { city };
-    } else profiles.push({ network: c.kind === "linkedin" ? "LinkedIn" : "GitHub", username: c.value.replace(/\/+$/, "").split("/").pop(), url: c.href ?? c.value });
+      basics.location = { ...basics.location, city, ...(rest.length ? { region: rest.join(", ") } : {}) };
+    } else if (c.kind === "address") basics.location = { ...basics.location, address: c.value };
+    else profiles.push({ network: c.kind === "linkedin" ? "LinkedIn" : "GitHub", username: c.value.replace(/\/+$/, "").split("/").pop(), url: c.href ?? c.value });
   }
   if (profiles.length) basics.profiles = profiles;
   if (cv.summary) basics.summary = plain(cv.summary);

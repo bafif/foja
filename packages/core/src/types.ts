@@ -4,8 +4,10 @@
 
 export const FORMAT = "foja/3";
 
-export type ContactKind = "phone" | "email" | "website" | "github" | "linkedin" | "location";
-export const CONTACT_KINDS: ContactKind[] = ["phone", "email", "website", "github", "linkedin", "location"];
+export type ContactKind = "phone" | "email" | "website" | "github" | "linkedin" | "location" | "address";
+export const CONTACT_KINDS: ContactKind[] = ["phone", "email", "website", "github", "linkedin", "location", "address"];
+/** The contacts a new profile starts with, of the ones the project has: the home address only goes where it is asked for. */
+export const newProfileContacts = (contacts: Project["contacts"]) => CONTACT_KINDS.filter((k) => k !== "address" && contacts[k]);
 
 /** How much a thing of the bank matters, marked once: `essential` goes in every length, `normal`
  * (the default) in Normal and Complete, `extra` only in Complete. */

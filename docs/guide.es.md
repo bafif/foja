@@ -44,7 +44,8 @@ propio subtítulo, resumen, secciones y diseño. Si editás una entrada, cambia 
 formulario de la entrada te dice cuáles son.
 
 - **Perfil ▾**, en el encabezado, cambia de perfil; **+ Nuevo perfil** y **Duplicar** crean más.
-- **Datos**: datos personales y foto, contactos, grupos de habilidades y el banco de entradas.
+- **Datos**: datos personales y foto, contactos, grupos de habilidades y el banco de entradas. El domicilio es un
+  contacto aparte de la ubicación: los perfiles nuevos no lo muestran hasta que lo marques.
 - **Perfil**: el texto del perfil (subtítulo, resumen, qué contactos y habilidades muestra) y su **estilo y diseño**.
 - **Secciones**: cada sección tiene bloques: una entrada del banco, un ítem (una viñeta con un encabezado opcional) o un
   párrafo. Arrastrá secciones y bloques para reordenarlos (o usá el asa con el teclado: Espacio, flechas, Espacio). Una

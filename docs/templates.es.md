@@ -28,7 +28,7 @@ que viajan con él y con la exportación a Typst.
 | `cv.subtitle`, `cv.summary` | cadenas (`summary` puede ser `""`) |
 | `cv.highlight` | `(title: …, text: …)` o `none` (por ejemplo, el curso al que se postula) |
 | `cv.photo`, `cv.photo-shape` | una ruta para `image()` o `none`; `"square"`, `"rounded"` o `"circle"` |
-| `cv.contacts` | arreglo de `(kind, label, value, link)`; `link` es `none` para el teléfono y la ubicación |
+| `cv.contacts` | arreglo de `(kind, label, value, link)`; `link` es `none` para el teléfono, la ubicación y el domicilio |
 | `cv.skills` | filas de grupos `(title, items)`; los grupos de una misma fila están pensados para ir uno al lado del otro |
 | `cv.sections` | arreglo de `(index, path, id, title, side, compact, blocks)` |
 

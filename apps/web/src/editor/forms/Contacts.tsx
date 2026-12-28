@@ -20,7 +20,7 @@ export function ContactsForm() {
 
 function ContactField({ kind, value, onChange }: { kind: (typeof CONTACT_KINDS)[number]; value: string; onChange: (v: string) => void }) {
   return (
-    <Field label={t.contactKinds[kind]} problem={useProblem(pointer("contacts", kind))}>
+    <Field label={t.contactKinds[kind]} hint={kind === "address" ? t.addressHint : undefined} problem={useProblem(pointer("contacts", kind))}>
       {(id) => <TextInput id={id} type={kind === "email" ? "email" : "text"} value={value} onChange={onChange} />}
     </Field>
   );

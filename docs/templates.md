@@ -28,7 +28,7 @@ live in the project file (`templates`), so they travel with it and with the Typs
 | `cv.subtitle`, `cv.summary` | strings (`summary` may be `""`) |
 | `cv.highlight` | `(title: …, text: …)` or `none` (e.g. the course applied for) |
 | `cv.photo`, `cv.photo-shape` | a path for `image()` or `none`; `"square"`, `"rounded"` or `"circle"` |
-| `cv.contacts` | array of `(kind, label, value, link)`; `link` is `none` for the phone and the location |
+| `cv.contacts` | array of `(kind, label, value, link)`; `link` is `none` for the phone, the location and the home address |
 | `cv.skills` | rows of groups `(title, items)`; a row with several groups is meant to go side by side |
 | `cv.sections` | array of `(index, path, id, title, side, compact, blocks)` |
 

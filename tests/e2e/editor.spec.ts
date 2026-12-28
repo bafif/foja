@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { expect, previewMarkup, startExample, startFictional, test } from "./fixtures";
+import { expect, fictional, previewMarkup, startExample, startFictional, test } from "./fixtures";
 
 test("the example is my CV, with its three profiles, each on one page", async ({ page, errors }) => {
   await startExample(page);
@@ -82,6 +82,20 @@ for (const [label, ext, magic] of [
     expect(errors).toEqual([]);
   });
 }
+
+test("a home address stays out of the profiles until it is ticked", async ({ page }) => {
+  await startFictional(page, { ...fictional, contacts: { ...fictional.contacts, address: "Calle Falsa 123" } });
+  const contacts = page.getByRole("group", { name: "Contactos" });
+  await expect(contacts.getByLabel("Ubicación")).toBeChecked();
+  await expect(contacts.getByLabel("Domicilio")).not.toBeChecked();
+  await page.getByRole("button", { name: "+ Nuevo perfil" }).click();
+  await expect(contacts.getByLabel("Ubicación")).toBeChecked();
+  await expect(contacts.getByLabel("Domicilio")).not.toBeChecked();
+  await expect(page.locator(".foja-page svg")).toBeAttached();
+  const without = await previewMarkup(page);
+  await contacts.getByLabel("Domicilio").check();
+  await expect.poll(() => previewMarkup(page)).not.toBe(without);
+});
 
 test("a JSON Resume comes in through the same button as a project", async ({ page, errors }) => {
   await page.goto("/editor");

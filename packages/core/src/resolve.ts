@@ -64,7 +64,7 @@ export interface ResolvedCv {
 export function contactHref(kind: ContactKind, value: string): string | undefined {
   if (kind === "email") return `mailto:${value}`;
   if (kind === "phone") return `tel:${value.replace(/[^+\d]/g, "")}`;
-  if (kind === "location") return undefined;
+  if (kind === "location" || kind === "address") return undefined;
   return /^https?:\/\//.test(value) ? value : `https://${value}`;
 }
 

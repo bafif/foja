@@ -15,8 +15,7 @@ someone who arrives for the first time. Then, what takes it to more places. How 
    a note of what could not be brought in.
 4. **Help at hand.** A link to the guide from the editor and the landing page, and the forms' messages in the language of
    the interface.
-5. **The home address, off to begin with.** A new profile does not show it until you turn it on.
-6. **A lighter first visit**, and a wait that says how much is left while the compiler downloads.
+5. **A lighter first visit**, and a wait that says how much is left while the compiler downloads.
 
 ## Then
 

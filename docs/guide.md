@@ -43,7 +43,8 @@ entries, each with its own subtitle, summary, sections and layout. Editing an en
 every profile that uses it; the entry form says which ones do.
 
 - **Profile ▾** in the header switches profiles; **+ New profile** and **Duplicate** make more.
-- **Data**: personal data and photo, contacts, skill groups, and the entry bank.
+- **Data**: personal data and photo, contacts, skill groups, and the entry bank. The home address is a contact of its
+  own, apart from the location: new profiles leave it out until you tick it.
 - **Profile**: the profile's text (subtitle, summary, which contacts and skills it shows) and its
   **style and layout**.
 - **Sections**: each section holds blocks: an entry from the bank, an item (a bullet with an

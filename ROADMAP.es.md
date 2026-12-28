@@ -15,8 +15,7 @@ llega por primera vez. Después, lo que la lleva a más lugares. Cómo está hoy
    y un aviso con lo que no se pudo traer.
 4. **La ayuda, a mano.** Un enlace a la guía desde el editor y desde la portada, y los avisos de los formularios en el
    idioma de la interfaz.
-5. **El domicilio, apagado de entrada.** Un perfil nuevo no lo muestra hasta que lo prendas.
-6. **Una primera visita más liviana**, y una espera que diga cuánto falta mientras baja el compilador.
+5. **Una primera visita más liviana**, y una espera que diga cuánto falta mientras baja el compilador.
 
 ## Después
 
